@@ -1,0 +1,107 @@
+[
+ {
+  "name": "sp1_driveshot_Tsubasa_JPN-BRA",
+  "home": "tsubasa",
+  "away": "bra",
+  "seed": 3,
+  "frm": 65.6,
+  "until": 77.1,
+  "tg": 72.6,
+  "rep": 70.6,
+  "cap": "DRIVE SHOT  ·  Tsubasa",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "sp2_tigershot_Hyuga_JPN-NED",
+  "home": "tsubasa",
+  "away": "ned",
+  "seed": 5,
+  "frm": 208.7,
+  "until": 220.2,
+  "tg": 215.7,
+  "rep": 213.7,
+  "cap": "TIGER SHOT  ·  Hyuga",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "sp3_goldencombi_Tsubasa-Misaki_JPN-ENG",
+  "home": "tsubasa",
+  "away": "eng",
+  "seed": 1,
+  "frm": 44.9,
+  "until": 58.4,
+  "tg": 53.9,
+  "rep": 51.9,
+  "cap": "GOLDEN COMBI  ·  Tsubasa & Misaki",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "sp4_skylab_Tachibana_JPN-BRA",
+  "home": "tsubasa",
+  "away": "bra",
+  "seed": 3,
+  "frm": 229.2,
+  "until": 241.2,
+  "tg": 236.7,
+  "rep": 234.7,
+  "cap": "SKYLAB HURRICANE  ·  Masao & Kazuo",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "sp5_sggk_Wakabayashi_ENG-JPN",
+  "home": "eng",
+  "away": "tsubasa",
+  "seed": 8,
+  "frm": 67.6,
+  "until": 78.1,
+  "tg": 74.6,
+  "rep": 72.6,
+  "cap": "SGGK  ·  Wakabayashi",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "sp6_faceblock_Ishizaki_JPN-NED",
+  "home": "tsubasa",
+  "away": "ned",
+  "seed": 1,
+  "frm": 127.2,
+  "until": 137.7,
+  "tg": 134.2,
+  "rep": 132.2,
+  "cap": "FACE BLOCK  ·  Ishizaki",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "sp7_razortackle_Soda_JPN-BRA",
+  "home": "tsubasa",
+  "away": "bra",
+  "seed": 3,
+  "frm": 83.0,
+  "until": 92.5,
+  "tg": 89.0,
+  "rep": 87.0,
+  "cap": "RAZOR TACKLE  ·  Soda",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ }
+]

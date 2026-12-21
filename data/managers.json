@@ -1,0 +1,902 @@
+[
+  {
+    "id": "m1_17612587240688",
+    "name": "Kawai Kenta",
+    "source": "https://efhub.com/managers/17612587240688",
+    "proficiencies": {
+      "possessionGame": 75,
+      "quickCounter": 85,
+      "longBallCounter": 70,
+      "outWide": 79,
+      "longBall": 63,
+      "overload": 88
+    },
+    "boosts": [
+      {
+        "stat": "lowPass",
+        "amount": 1
+      },
+      {
+        "stat": "ballWinning",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 2,
+        "name": "Over-the-Top Pass B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Orchestrator",
+          "positions": [
+            "CMF"
+          ]
+        },
+        "keyman": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "Diagonal Long Pass A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "AMF"
+          ]
+        },
+        "keyman": {
+          "style": "Hole Player",
+          "positions": [
+            "LMF",
+            "RMF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17612587240688",
+    "style": "quick_counter",
+    "portrait": "res://assets/coaches/17612587240688.png"
+  },
+  {
+    "id": "m1_17612318806425",
+    "name": "Matsuhashi R.",
+    "source": "https://efhub.com/managers/17612318806425",
+    "proficiencies": {
+      "possessionGame": 86,
+      "quickCounter": 88,
+      "longBallCounter": 69,
+      "outWide": 64,
+      "longBall": 58,
+      "overload": 80
+    },
+    "boosts": [
+      {
+        "stat": "offensiveAwareness",
+        "amount": 1
+      },
+      {
+        "stat": "defensiveAwareness",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 16,
+        "name": "1-2 Cut-in A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "LMF",
+            "RMF"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "name": "Shadow Link B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Deep-Lying Forward",
+          "positions": [
+            "SS"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17612318806425",
+    "style": "quick_counter",
+    "portrait": "res://assets/coaches/17612318806425.png"
+  },
+  {
+    "id": "m1_17609634349155",
+    "name": "Arsène Wenger",
+    "source": "https://efhub.com/managers/17609634349155",
+    "proficiencies": {
+      "possessionGame": 90,
+      "quickCounter": 89,
+      "longBallCounter": 66,
+      "outWide": 63,
+      "longBall": 57,
+      "overload": 79
+    },
+    "boosts": [
+      {
+        "stat": "lowPass",
+        "amount": 1
+      },
+      {
+        "stat": "gkAwareness",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 8,
+        "name": "Breakthrough Pass B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Box To Box",
+          "positions": [
+            "CMF"
+          ]
+        },
+        "keyman": {
+          "style": "Goal Poacher",
+          "positions": [
+            "CF"
+          ]
+        }
+      },
+      {
+        "id": 19,
+        "name": "Shadow Link C",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Deep-Lying Forward",
+          "positions": [
+            "CF"
+          ]
+        },
+        "keyman": {
+          "style": "Hole Player",
+          "positions": [
+            "AMF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17609634349155",
+    "style": "possession",
+    "portrait": "res://assets/coaches/17609634349155.png"
+  },
+  {
+    "id": "m1_17610708192989",
+    "name": "Mikel Arteta",
+    "source": "https://efhub.com/managers/17610708192989",
+    "proficiencies": {
+      "possessionGame": 75,
+      "quickCounter": 65,
+      "longBallCounter": 90,
+      "outWide": 67,
+      "longBall": 58,
+      "overload": 90
+    },
+    "boosts": [
+      {
+        "stat": "offensiveAwareness",
+        "amount": 1
+      },
+      {
+        "stat": "tightPossession",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 9,
+        "name": "Breakthrough Pass C",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "AMF"
+          ]
+        },
+        "keyman": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "name": "1-2 Cut-in C",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Deep-Lying Forward",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17610708192989",
+    "style": "long_ball_counter",
+    "portrait": "res://assets/coaches/17610708192989.png"
+  },
+  {
+    "id": "m1_17611781833056",
+    "name": "Michael Skibbe",
+    "source": "https://efhub.com/managers/17611781833056",
+    "proficiencies": {
+      "possessionGame": 66,
+      "quickCounter": 78,
+      "longBallCounter": 88,
+      "outWide": 64,
+      "longBall": 85,
+      "overload": 74
+    },
+    "boosts": [
+      {
+        "stat": "gkReach",
+        "amount": 1
+      },
+      {
+        "stat": "defensiveEngagement",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 3,
+        "name": "Diagonal Long Pass B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Offensive Wingback",
+          "positions": [
+            "LB",
+            "RB"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "name": "Over-the-Top Pass B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Orchestrator",
+          "positions": [
+            "CMF"
+          ]
+        },
+        "keyman": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17611781833056",
+    "style": "long_ball_counter",
+    "portrait": "res://assets/coaches/17611781833056.png"
+  },
+  {
+    "id": "m1_17610439655559",
+    "name": "Niko Kovač",
+    "source": "https://efhub.com/managers/17610439655559",
+    "proficiencies": {
+      "possessionGame": 90,
+      "quickCounter": 67,
+      "longBallCounter": 59,
+      "outWide": 89,
+      "longBall": 53,
+      "overload": 57
+    },
+    "boosts": [
+      {
+        "stat": "ballControl",
+        "amount": 1
+      },
+      {
+        "stat": "defensiveEngagement",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 6,
+        "name": "Aggressive Centring B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Offensive Wingback",
+          "positions": [
+            "LB",
+            "RB"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "name": "Shadow Link B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Deep-Lying Forward",
+          "positions": [
+            "SS"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17610439655559",
+    "style": "possession",
+    "portrait": "res://assets/coaches/17610439655559.png"
+  },
+  {
+    "id": "m1_17609902885263",
+    "name": "Jürgen Klopp",
+    "source": "https://efhub.com/managers/17609902885263",
+    "proficiencies": {
+      "possessionGame": 63,
+      "quickCounter": 90,
+      "longBallCounter": 72,
+      "outWide": 57,
+      "longBall": 60,
+      "overload": 83
+    },
+    "boosts": [
+      {
+        "stat": "defensiveAwareness",
+        "amount": 1
+      },
+      {
+        "stat": "stamina",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 18,
+        "name": "2-Man Press A",
+        "defensive": true,
+        "centerpiece": {
+          "style": "Destroyer",
+          "positions": [
+            "CMF"
+          ]
+        },
+        "keyman": {
+          "style": "Destroyer",
+          "positions": [
+            "CMF"
+          ]
+        }
+      },
+      {
+        "id": 11,
+        "name": "Breakthrough Pass D",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Goal Poacher",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17609902885263",
+    "style": "quick_counter",
+    "portrait": "res://assets/coaches/17609902885263.png"
+  },
+  {
+    "id": "m1_17610171323785",
+    "name": "Cristian Chivu",
+    "source": "https://efhub.com/managers/17610171323785",
+    "proficiencies": {
+      "possessionGame": 51,
+      "quickCounter": 55,
+      "longBallCounter": 70,
+      "outWide": 90,
+      "longBall": 90,
+      "overload": 56
+    },
+    "boosts": [
+      {
+        "stat": "lowPass",
+        "amount": 1
+      },
+      {
+        "stat": "loftedPass",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 5,
+        "name": "Aggressive Centring A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Cross Specialist",
+          "positions": [
+            "LMF",
+            "RMF"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      },
+      {
+        "id": 16,
+        "name": "1-2 Cut-in A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "LMF",
+            "RMF"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17610171323785",
+    "style": "out_wide",
+    "portrait": "res://assets/coaches/17610171323785.png"
+  },
+  {
+    "id": "m1_17613392545968",
+    "name": "R. Rodríguez",
+    "source": "https://efhub.com/managers/17613392545968",
+    "proficiencies": {
+      "possessionGame": 88,
+      "quickCounter": 74,
+      "longBallCounter": 67,
+      "outWide": 64,
+      "longBall": 58,
+      "overload": 85
+    },
+    "boosts": [
+      {
+        "stat": "dribbling",
+        "amount": 1
+      },
+      {
+        "stat": "gkReflexes",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 1,
+        "name": "Over-the-Top Pass A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Orchestrator",
+          "positions": [
+            "DMF"
+          ]
+        },
+        "keyman": {
+          "style": "Goal Poacher",
+          "positions": [
+            "CF"
+          ]
+        }
+      },
+      {
+        "id": 10,
+        "name": "Breakthrough Pass A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "AMF"
+          ]
+        },
+        "keyman": {
+          "style": "Goal Poacher",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17613392545968",
+    "style": "possession",
+    "portrait": "res://assets/coaches/17613392545968.png"
+  },
+  {
+    "id": "m1_17613660984975",
+    "name": "Makino Tomoaki",
+    "source": "https://efhub.com/managers/17613660984975",
+    "proficiencies": {
+      "possessionGame": 65,
+      "quickCounter": 85,
+      "longBallCounter": 76,
+      "outWide": 64,
+      "longBall": 59,
+      "overload": 88
+    },
+    "boosts": [
+      {
+        "stat": "ballWinning",
+        "amount": 1
+      },
+      {
+        "stat": "offensiveAwareness",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 7,
+        "name": "Over-the-Top Pass C",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Build Up",
+          "positions": [
+            "CB"
+          ]
+        },
+        "keyman": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "name": "1-2 Cut-in B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17613660984975",
+    "style": "quick_counter",
+    "portrait": "res://assets/coaches/17613660984975.png"
+  },
+  {
+    "id": "m1_17608560707469",
+    "name": "José Mourinho",
+    "source": "https://efhub.com/managers/17608560707469",
+    "proficiencies": {
+      "possessionGame": 62,
+      "quickCounter": 82,
+      "longBallCounter": 90,
+      "outWide": 67,
+      "longBall": 75,
+      "overload": 59
+    },
+    "boosts": [
+      {
+        "stat": "finishing",
+        "amount": 1
+      },
+      {
+        "stat": "aggression",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 17,
+        "name": "Shadow Link A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Deep-Lying Forward",
+          "positions": [
+            "CF"
+          ]
+        },
+        "keyman": {
+          "style": "Classic No. 10",
+          "positions": [
+            "AMF"
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "name": "1-2 Cut-in C",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Deep-Lying Forward",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17608560707469",
+    "style": "long_ball_counter",
+    "portrait": "res://assets/coaches/17608560707469.png"
+  },
+  {
+    "id": "m1_17609097478250",
+    "name": "Antonio Conte",
+    "source": "https://efhub.com/managers/17609097478250",
+    "proficiencies": {
+      "possessionGame": 68,
+      "quickCounter": 90,
+      "longBallCounter": 73,
+      "outWide": 89,
+      "longBall": 68,
+      "overload": 69
+    },
+    "boosts": [
+      {
+        "stat": "defensiveAwareness",
+        "amount": 1
+      },
+      {
+        "stat": "gkAwareness",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 7,
+        "name": "Over-the-Top Pass C",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Build Up",
+          "positions": [
+            "CB"
+          ]
+        },
+        "keyman": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "name": "1-2 Cut-in B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Prolific Winger",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17609097478250",
+    "style": "quick_counter",
+    "portrait": "res://assets/coaches/17609097478250.png"
+  },
+  {
+    "id": "m1_17608292273375",
+    "name": "Frank Lampard",
+    "source": "https://efhub.com/managers/17608292273375",
+    "proficiencies": {
+      "possessionGame": 75,
+      "quickCounter": 60,
+      "longBallCounter": 58,
+      "outWide": 69,
+      "longBall": 89,
+      "overload": 89
+    },
+    "boosts": [
+      {
+        "stat": "lowPass",
+        "amount": 1
+      },
+      {
+        "stat": "defensiveEngagement",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 16,
+        "name": "1-2 Cut-in A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "LMF",
+            "RMF"
+          ]
+        },
+        "keyman": {
+          "style": "Fox In The Box",
+          "positions": [
+            "CF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17608292273375",
+    "style": "long_ball",
+    "portrait": "res://assets/coaches/17608292273375.png"
+  },
+  {
+    "id": "m1_17606144688129",
+    "name": "R. Martínez",
+    "source": "https://efhub.com/managers/17606144688129",
+    "proficiencies": {
+      "possessionGame": 58,
+      "quickCounter": 90,
+      "longBallCounter": 70,
+      "outWide": 64,
+      "longBall": 89,
+      "overload": 58
+    },
+    "boosts": [
+      {
+        "stat": "finishing",
+        "amount": 1
+      },
+      {
+        "stat": "offensiveAwareness",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 3,
+        "name": "Diagonal Long Pass B",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "LWF",
+            "RWF"
+          ]
+        },
+        "keyman": {
+          "style": "Offensive Wingback",
+          "positions": [
+            "LB",
+            "RB"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17606144688129",
+    "style": "quick_counter",
+    "portrait": "res://assets/coaches/17606144688129.png"
+  },
+  {
+    "id": "m1_17602386693824",
+    "name": "Hansi Flick",
+    "source": "https://efhub.com/managers/17602386693824",
+    "proficiencies": {
+      "possessionGame": 89,
+      "quickCounter": 88,
+      "longBallCounter": 69,
+      "outWide": 57,
+      "longBall": 45,
+      "overload": 45
+    },
+    "boosts": [
+      {
+        "stat": "lowPass",
+        "amount": 1
+      },
+      {
+        "stat": "tightPossession",
+        "amount": 1
+      }
+    ],
+    "linkups": [
+      {
+        "id": 4,
+        "name": "Diagonal Long Pass A",
+        "defensive": false,
+        "centerpiece": {
+          "style": "Creative Playmaker",
+          "positions": [
+            "AMF"
+          ]
+        },
+        "keyman": {
+          "style": "Hole Player",
+          "positions": [
+            "LMF",
+            "RMF"
+          ]
+        }
+      }
+    ],
+    "asset_id": "17602386693824",
+    "style": "possession",
+    "portrait": "res://assets/coaches/17602386693824.png"
+  }
+]

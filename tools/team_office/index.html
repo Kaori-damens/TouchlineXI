@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Văn phòng đội agent — TouchlineXI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #14161c; --panel: #1c1f27; --panel2: #232733; --line: #2f3442; --text: #e8e9ee; --mute: #9aa0b1;
+  --claude: #d97757; --codex: #10a37f; --agy: #4c8bf5;
+  --todo: #8a93a8; --doing: #f2b84b; --review: #4c8bf5; --changes: #e9853b; --blocked: #e5534b; --done: #3fb37f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+header .sub { color: var(--mute); font-size: 13px; }
+header .chips { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 3px 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); font-size: 12px; color: var(--mute); white-space: nowrap; }
+.chip b { color: var(--text); font-weight: 600; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; background: #555b6b; }
+.dot.on { background: #3fd17f; box-shadow: 0 0 6px #3fd17f; }
+
+main { display: grid; grid-template-columns: 1fr 340px; gap: 18px; padding: 18px 22px; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+
+/* ---------- sàn văn phòng ---------- */
+.floor { position: relative; border-radius: 16px; min-height: 520px; overflow: hidden; border: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 30px),
+    linear-gradient(180deg, #3a2f27, #2c241e); }
+.floor::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 64px;
+  background: linear-gradient(180deg, #2a3140, #232936); border-bottom: 4px solid #1a1f29; }
+.window { position: absolute; top: 10px; width: 120px; height: 40px; border-radius: 4px; background: linear-gradient(180deg, #7fb6e8, #b9dcf5); opacity: .55; border: 3px solid #1a1f29; }
+.plant { position: absolute; font-size: 34px; filter: saturate(.8); }
+.wallsign { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); color: #cfd6e6; font-weight: 650; letter-spacing: 3px; font-size: 13px; opacity: .8; }
+.desks { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 70px 40px; padding: 92px 40px 34px; }
+.desk { position: relative; justify-self: center; width: 300px; cursor: pointer; }
+.desk.lead { grid-column: 1 / span 2; }
+.desk:hover .table { filter: brightness(1.12); }
+.bubble { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); width: max-content; max-width: 270px; min-width: 190px; background: #f5f2ea; color: #222;
+  padding: 7px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 6px 18px rgba(0,0,0,.35); text-align: center; z-index: 3; }
+.bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -7px; border: 7px solid transparent; border-top-color: #f5f2ea; }
+.bubble b { color: #000; }
+.bubble.idle { background: #d9dbe2; color: #555; }
+.bubble.blocked { background: #ffd9d6; }
+.bubble.review { background: #d9e6ff; }
+.scene { position: relative; height: 150px; }
+.scene svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; }
+.table { filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+.plate { margin-top: 6px; display: flex; align-items: center; gap: 8px; background: rgba(20,22,28,.82); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; backdrop-filter: blur(3px); }
+.plate .name { font-weight: 650; }
+.plate .role { color: var(--mute); font-size: 12px; }
+.plate .st { margin-left: auto; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; font-weight: 600; color: #111; }
+.tray { position: absolute; right: 6px; top: 10px; font-size: 11px; color: #f5f2ea; background: rgba(0,0,0,.45); border-radius: 6px; padding: 1px 6px; }
+.flows { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.desks { z-index: 2; }
+.flowlabel { font: 600 11.5px "Segoe UI", sans-serif; paint-order: stroke; stroke: #1b1712; stroke-width: 4px; }
+
+/* hoạt ảnh nhân vật */
+.arm { transform-box: fill-box; transform-origin: 50% 0; }
+.mood-doing .arm.l { animation: type .28s infinite alternate; }
+.mood-doing .arm.r { animation: type .28s .14s infinite alternate; }
+.mood-changes .arm.l, .mood-changes .arm.r { animation: type .35s infinite alternate; }
+@keyframes type { to { transform: translateY(2px) rotate(-6deg); } }
+.screenline { animation: scroll 1.6s linear infinite; }
+.mood-idle .screenline, .mood-inbox .screenline, .mood-waiting .screenline { animation: none; opacity: .25; }
+@keyframes scroll { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+.zzz { animation: float 2.6s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-6px); opacity: 1; } }
+.head { transform-box: fill-box; transform-origin: 50% 100%; }
+.mood-idle .head { animation: nod 3.4s ease-in-out infinite; }
+.mood-review .head { animation: look 2.4s ease-in-out infinite; }
+@keyframes nod { 0%,100% { transform: rotate(0); } 50% { transform: rotate(7deg) translateY(1px); } }
+@keyframes look { 0%,100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+.offline .person { opacity: .55; filter: grayscale(.6); }
+
+/* ---------- cột phải ---------- */
+aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--mute); margin: 0 0 10px; font-weight: 650; }
+.feed { list-style: none; margin: 0; padding: 0; max-height: 470px; overflow: auto; }
+.feed li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.feed li:last-child { border: 0; }
+.av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #111; background: #6b7186; }
+.feed .t { color: var(--mute); font-size: 11.5px; }
+.mute { color: var(--mute); }
+
+/* ---------- bảng task ---------- */
+.boardwrap { padding: 0 22px 26px; }
+.kanban { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; }
+.col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-height: 120px; }
+.col h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; display: flex; justify-content: space-between; }
+.tcard { background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid #666; border-radius: 9px; padding: 8px 9px; margin-bottom: 8px; cursor: pointer; font-size: 12.5px; }
+.tcard:hover { border-color: #4a5165; }
+.tcard .id { font-weight: 700; margin-right: 6px; }
+.tcard .meta { color: var(--mute); font-size: 11.5px; margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.prog { height: 4px; background: #343a4a; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--done); }
+
+/* ---------- ngăn chi tiết ---------- */
+.drawer { position: fixed; inset: 0 0 0 auto; width: min(640px, 96vw); background: var(--panel); border-left: 1px solid var(--line);
+  transform: translateX(100%); transition: transform .22s ease; z-index: 20; display: flex; flex-direction: column; box-shadow: -20px 0 40px rgba(0,0,0,.4); }
+.drawer.open { transform: none; }
+.drawer .hd { padding: 16px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+.drawer .hd h2 { margin: 0; font-size: 16px; }
+.drawer .hd button { margin-left: auto; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.drawer .bd { padding: 16px 18px; overflow: auto; }
+.drawer pre { white-space: pre-wrap; word-break: break-word; background: #15171d; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 12.5px/1.5 Consolas, "Cascadia Mono", monospace; color: #d6d9e2; }
+.drawer h4 { margin: 16px 0 6px; color: var(--mute); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; }
+.err { color: #ff9b94; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏢 Văn phòng đội agent</h1>
+  <span class="sub" id="proj">—</span>
+  <div class="chips" id="chips"></div>
+</header>
+<div class="err" id="err" hidden></div>
+<main>
+  <section class="floor" id="floor">
+    <div class="window" style="left:40px"></div><div class="window" style="left:180px"></div>
+    <div class="window" style="right:180px"></div><div class="window" style="right:40px"></div>
+    <div class="wallsign">TOUCHLINE XI · AGENT STUDIO</div>
+    <div class="plant" style="left:14px; bottom:12px">🪴</div>
+    <div class="plant" style="right:16px; bottom:12px">🪴</div>
+    <div class="plant" style="right:24px; top:84px; font-size:26px">☕</div>
+    <div class="desks" id="desks"></div>
+    <svg class="flows" id="flows"></svg>
+    <svg class="flows" id="flowtop" style="z-index:3"></svg>
+  </section>
+  <aside>
+    <div class="card"><h2>Hoạt động gần đây</h2><ul class="feed" id="feed"></ul></div>
+    <div class="card"><h2>Git</h2><div id="gitbox" class="mute" style="font-size:13px"></div></div>
+  </aside>
+</main>
+<div class="boardwrap"><div class="kanban" id="kanban"></div></div>
+
+<div class="drawer" id="drawer"><div class="hd"><h2 id="dtitle"></h2><button onclick="closeDrawer()">Đóng ✕</button></div><div class="bd" id="dbody"></div></div>
+
+<script>
+const COLORS = { claude: "var(--claude)", codex: "var(--codex)", agy: "var(--agy)" };
+const HEX = { claude: "#d97757", codex: "#10a37f", agy: "#4c8bf5" };
+const ORDER = ["claude", "codex", "agy"];
+const ST = {
+  todo: ["Chờ làm", "var(--todo)"], doing: ["Đang làm", "var(--doing)"], review: ["Chờ review", "var(--review)"],
+  changes: ["Sửa theo review", "var(--changes)"], blocked: ["Bị chặn", "var(--blocked)"], done: ["Xong", "var(--done)"],
+};
+const MOOD = {
+  idle: ["Rảnh", "#8a93a8"], inbox: ["Có việc mới", "#c9a6ff"], doing: ["Đang làm", "#f2b84b"], review: ["Đang review", "#4c8bf5"],
+  waiting: ["Chờ review", "#7fb0ff"], changes: ["Sửa theo review", "#e9853b"], blocked: ["Bị chặn", "#e5534b"],
+};
+const FLOW = { assign: ["giao việc", "#c9a6ff"], handoff: ["bàn giao", "#3fd17f"], changes: ["yêu cầu sửa", "#e9853b"], blocked: ["cần Lead", "#e5534b"] };
+let STATE = null, LAST = "";
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => esc(String(s ?? "").replace(/\*\*/g, "")).replace(/`([^`]+)`/g, "<code>$1</code>");
+function ago(ts) {
+  const d = Math.max(0, (STATE ? STATE.now : Date.now() / 1000) - ts);
+  if (d < 60) return "vừa xong"; if (d < 3600) return Math.floor(d / 60) + " phút trước";
+  if (d < 86400) return Math.floor(d / 3600) + " giờ trước"; return Math.floor(d / 86400) + " ngày trước";
+}
+
+/* nhân vật vẽ bằng SVG: bàn + màn hình + người, phụ kiện theo agent */
+function person(key, mood) {
+  const c = HEX[key];
+  const hair = { claude: "#3b2a22", codex: "#1d1d1f", agy: "#5a3d2b" }[key];
+  const acc = {
+    claude: `<g transform="translate(150 22)"><path d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="${c}"/></g>`,
+    codex: `<path d="M127 52 q23 -22 46 0" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,
+    agy: `<circle cx="160" cy="36" r="5.5" fill="none" stroke="#dfe7ff" stroke-width="2"/><circle cx="141" cy="36" r="5.5" fill="none" stroke="#dfe7ff" stroke-width="2"/><path d="M146.5 36h8" stroke="#dfe7ff" stroke-width="2"/>`,
+  }[key];
+  const extra = mood === "idle" ? `<text class="zzz" x="186" y="20" fill="#cfd6e6" font-size="14" font-weight="700">z z</text>`
+    : mood === "blocked" ? `<text x="182" y="22" fill="#ff6b62" font-size="22" font-weight="800">?</text>`
+    : mood === "review" ? `<g transform="translate(196 74) rotate(-20)"><circle r="8" fill="none" stroke="#dfe7ff" stroke-width="3"/><path d="M6 6l9 9" stroke="#dfe7ff" stroke-width="4" stroke-linecap="round"/></g>`
+    : mood === "waiting" ? `<text x="182" y="22" font-size="18">⏳</text>`
+    : mood === "inbox" ? `<text x="182" y="22" font-size="18">📥</text>` : "";
+  return `<svg viewBox="0 0 300 150">
+    <g class="person">
+      <g class="head"><circle cx="150" cy="44" r="19" fill="#f1c9a5"/>
+        <path d="M131 42 q2 -24 19 -24 q17 0 19 24 q-6 -10 -19 -11 q-13 1 -19 11Z" fill="${hair}"/>${acc}</g>
+      <path d="M118 98 q0 -34 32 -34 q32 0 32 34Z" fill="${c}"/>
+      <rect class="arm l" x="116" y="74" width="12" height="30" rx="6" fill="${c}"/>
+      <rect class="arm r" x="172" y="74" width="12" height="30" rx="6" fill="${c}"/>
+    </g>
+    ${extra}
+    <g class="table">
+      <rect x="20" y="98" width="260" height="16" rx="4" fill="#8a6a4f"/><rect x="20" y="112" width="260" height="6" fill="#6b513c"/>
+      <rect x="34" y="118" width="8" height="30" fill="#5a4433"/><rect x="258" y="118" width="8" height="30" fill="#5a4433"/>
+      <g transform="translate(66 52)"><rect width="66" height="44" rx="4" fill="#0f1117" stroke="#3a4152" stroke-width="3"/>
+        <clipPath id="clip-${key}"><rect x="5" y="5" width="56" height="34"/></clipPath>
+        <g clip-path="url(#clip-${key})"><g class="screenline">${[0,1,2,3,4,5].map(i => `<rect x="8" y="${8 + i * 8}" width="${20 + ((i * 17 + key.length * 7) % 30)}" height="3" rx="1.5" fill="${i % 3 ? "#6ee7a8" : c}"/>`).join("")}</g></g>
+        <rect x="28" y="44" width="10" height="4" fill="#3a4152"/></g>
+      <rect x="196" y="88" width="30" height="10" rx="2" fill="#f5f2ea" opacity=".85"/><rect x="199" y="84" width="24" height="6" rx="1" fill="#e2ddd0"/>
+      <circle cx="244" cy="92" r="6" fill="#f5f2ea"/><rect x="238" y="86" width="12" height="7" fill="#f5f2ea"/>
+    </g></svg>`;
+}
+
+function taskById(id) { return STATE.tasks.find(t => t.id === id); }
+
+function renderDesks() {
+  const el = document.getElementById("desks");
+  el.innerHTML = ORDER.map(k => {
+    const a = STATE.agents[k];
+    const cur = a.current ? taskById(a.current) : null;
+    let say, cls = "";
+    if (cur) say = `<b>${esc(cur.id)}</b> · ${md(cur.title)}`;
+    else if (a.reviewing.length) { say = `Đang review <b>${a.reviewing.map(esc).join(", ")}</b>`; cls = "review"; }
+    else if (a.mood === "waiting") say = "Đã bàn giao, chờ review…";
+    else if (a.queue.length) say = `Có việc mới: <b>${a.queue.map(esc).join(", ")}</b>`;
+    else { say = "Đang rảnh — chờ Lead giao việc"; cls = "idle"; }
+    if (a.mood === "blocked") cls = "blocked";
+    const m = MOOD[a.mood] || MOOD.idle;
+    return `<div class="desk ${k === "claude" ? "lead" : ""} mood-${a.mood} ${a.online ? "" : "offline"}" data-agent="${k}" onclick="openAgent('${k}')">
+      <div class="scene"><div class="bubble ${cls}">${say}</div>${person(k, a.mood)}
+        ${a.queue.length ? `<span class="tray">📄 ${a.queue.length}</span>` : ""}</div>
+      <div class="plate"><span class="av" style="background:${COLORS[k]}">${a.name[0]}</span>
+        <div><div class="name"><span class="dot ${a.online ? "on" : ""}" title="${a.online ? "Tiến trình đang chạy trên máy" : "Không thấy tiến trình"}"></span>${esc(a.name)}</div>
+        <div class="role">${esc(a.role)} · ${esc(a.desc)}</div></div>
+        <span class="st" style="background:${m[1]}">${m[0]}</span></div>
+    </div>`;
+  }).join("");
+  requestAnimationFrame(renderFlows);
+}
+
+function renderFlows() {
+  const svg = document.getElementById("flows"), floor = document.getElementById("floor");
+  const fr = floor.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${fr.width} ${fr.height}`);
+  const center = k => {
+    const d = floor.querySelector(`.desk[data-agent="${k}"] .scene`);
+    if (!d) return null; const r = d.getBoundingClientRect();
+    return [r.left - fr.left + r.width / 2, r.top - fr.top + r.height * 0.62];
+  };
+  const seen = {};
+  const top = [];
+  svg.innerHTML = STATE.flows.map((f, i) => {
+    const a = center(f.from), b = center(f.to); if (!a || !b) return "";
+    // pháp tuyến theo cặp đã sắp xếp → 2 chiều ngược nhau vẫn tách sang 2 phía
+    const [k1, k2] = [f.from, f.to].sort(), p1 = center(k1), p2 = center(k2);
+    const pair = k1 + "|" + k2, n = seen[pair] = (seen[pair] || 0) + 1;
+    const bend = (n % 2 ? 1 : -1) * (60 + 45 * Math.floor((n - 1) / 2));
+    const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    const cx = mx - dy / L * bend * 2, cy = my + dx / L * bend * 2;
+    const p = `M${a[0]},${a[1]} Q${cx},${cy} ${b[0]},${b[1]}`;
+    const [label, col] = FLOW[f.kind];
+    const t = 0.6, lx = (1 - t) ** 2 * a[0] + 2 * t * (1 - t) * cx + t * t * b[0], ly = (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * cy + t * t * b[1];
+    top.push(`<path id="fq${i}" d="${p}" fill="none" stroke="none"/>
+      <g><text font-size="20" x="-10" y="7">📄</text><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#fq${i}"/></animateMotion></g>
+      <text class="flowlabel" x="${lx}" y="${ly - 8}" fill="${col}" text-anchor="middle">${esc(f.task)} · ${label}</text>`);
+    return `<path d="${p}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="7 7" opacity=".85">
+        <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1s" repeatCount="indefinite"/></path>`;
+  }).join("");
+  const ft = document.getElementById("flowtop");
+  ft.setAttribute("viewBox", svg.getAttribute("viewBox"));
+  ft.innerHTML = top.join("");
+}
+
+function renderFeed() {
+  document.getElementById("feed").innerHTML = STATE.feed.length ? STATE.feed.map(e => {
+    const a = e.agent ? STATE.agents[e.agent] : null;
+    return `<li><span class="av" style="background:${a ? COLORS[e.agent] : "#6b7186"}">${a ? a.name[0] : "👤"}</span>
+      <div><b>${a ? esc(a.name) : "Bạn"}</b> ${md(e.text)}<div class="t">${ago(e.ts)}</div></div></li>`;
+  }).join("") : `<li class="mute">Chưa có hoạt động.</li>`;
+}
+
+function renderKanban() {
+  const cols = ["todo", "doing", "review", "changes", "blocked", "done"];
+  document.getElementById("kanban").innerHTML = cols.map(s => {
+    const ts = STATE.tasks.filter(t => (t.status || "todo") === s);
+    return `<div class="col"><h3><span style="color:${ST[s][1]}">● ${ST[s][0]}</span><span class="mute">${ts.length}</span></h3>
+      ${ts.map(t => {
+        const h = t.handoff, pct = h && h.checks_total ? Math.round(100 * h.checks_done / h.checks_total) : 0;
+        const ow = t.owner ? STATE.agents[t.owner].name : (t.owner_raw || "?");
+        return `<div class="tcard" style="border-left-color:${t.owner ? COLORS[t.owner] : "#666"}" onclick="openTask('${esc(t.id)}')">
+          <span class="id">${esc(t.id)}</span>${md(t.title)}
+          <div class="meta"><span>👤 ${esc(ow)}</span>${t.reviewer ? `<span>🔍 ${esc(STATE.agents[t.reviewer].name)}</span>` : ""}
+            ${t.review ? `<span>📝 ${esc(t.review.verdict || "đang review")}</span>` : ""}</div>
+          ${h && h.checks_total ? `<div class="prog" title="Tiêu chí xong ${h.checks_done}/${h.checks_total}"><i style="width:${pct}%"></i></div>` : ""}</div>`;
+      }).join("") || `<div class="mute" style="font-size:12px">—</div>`}</div>`;
+  }).join("");
+}
+
+function renderHeader() {
+  const g = STATE.git;
+  document.getElementById("proj").textContent = `${STATE.project} · nhánh ${g.head || "?"}`;
+  const agentBranches = g.branches.filter(b => b.name.startsWith("agent/"));
+  document.getElementById("chips").innerHTML = [
+    `<span class="chip"><span class="dot ${STATE.orca_running ? "on" : ""}"></span>Orca ${STATE.orca_running ? "<b>đang mở</b>" : "chưa mở"}</span>`,
+    `<span class="chip">Task đang mở <b>${STATE.tasks.filter(t => t.status !== "done").length}</b></span>`,
+    `<span class="chip">Worktree <b>${g.worktrees.length}</b></span>`,
+    `<span class="chip">File chưa commit <b>${g.dirty}</b></span>`,
+    `<span class="chip">Cập nhật ${new Date().toLocaleTimeString("vi-VN")}</span>`,
+  ].join("");
+  document.getElementById("gitbox").innerHTML =
+    `<div>Branch của agent: ${agentBranches.length ? agentBranches.map(b => `<div>• <b style="color:${b.agent ? HEX[b.agent] : "#ccc"}">${esc(b.name)}</b> — ${esc(b.subject)} <span class="t">(${ago(b.ts)})</span></div>`).join("") : "<i>chưa có</i>"}</div>
+     <div style="margin-top:8px">Worktree:</div>${g.worktrees.map(w => `<div>• ${esc(w.branch || "?")} <span class="t">${esc(w.path)}</span></div>`).join("")}`;
+}
+
+function openDrawer(title, html) {
+  document.getElementById("dtitle").innerHTML = title; document.getElementById("dbody").innerHTML = html;
+  document.getElementById("drawer").classList.add("open");
+}
+function closeDrawer() { document.getElementById("drawer").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+function openTask(id) {
+  const t = taskById(id); if (!t) return;
+  const h = t.handoff, r = t.review;
+  openDrawer(`${esc(t.id)} · <span style="color:${ST[t.status] ? ST[t.status][1] : "#ccc"}">${ST[t.status] ? ST[t.status][0] : esc(t.status)}</span>`,
+    `<div><b>${md(t.title)}</b></div>
+     <div class="mute" style="margin-top:6px">Giao cho: ${esc(t.owner_raw)} · Reviewer: ${t.reviewer ? esc(STATE.agents[t.reviewer].name) : "—"} · Branch: <code>${esc(t.branch || "—")}</code></div>
+     <div class="mute">File được sửa: ${md(t.files)}</div>
+     ${t.note ? `<div class="mute">Ghi chú: ${md(t.note)}</div>` : ""}
+     <h4>Phiếu bàn giao ${h ? `<span class="mute">(${esc(h.path)})</span>` : ""}</h4>${h ? `<pre>${esc(h.spec)}</pre><h4>Kết quả</h4><pre>${esc(h.result || "(chưa có)")}</pre>` : `<div class="mute">Chưa có phiếu.</div>`}
+     <h4>Review</h4>${r ? `<pre>${esc(r.text)}</pre>` : `<div class="mute">Chưa có review.</div>`}`);
+}
+function openAgent(k) {
+  const a = STATE.agents[k];
+  const mine = STATE.tasks.filter(t => t.owner === k);
+  openDrawer(`<span style="color:${HEX[k]}">${esc(a.name)}</span> · ${esc(a.role)}`,
+    `<div class="mute">${esc(a.desc)} · ${a.online ? "tiến trình đang chạy" : "không thấy tiến trình trên máy"}</div>
+     <h4>Việc của ${esc(a.name)}</h4>${mine.length ? mine.map(t => `<div class="tcard" style="border-left-color:${HEX[k]}" onclick="openTask('${esc(t.id)}')"><span class="id">${esc(t.id)}</span>${md(t.title)}<div class="meta">${ST[t.status] ? ST[t.status][0] : esc(t.status)}</div></div>`).join("") : `<div class="mute">Chưa được giao việc.</div>`}
+     ${a.reviewing.length ? `<h4>Đang review</h4><div>${a.reviewing.map(esc).join(", ")}</div>` : ""}
+     <h4>Đã xong</h4><div>${a.done} task</div>`);
+}
+
+async function tick() {
+  try {
+    const res = await fetch("/api/state", { cache: "no-store" });
+    const txt = await res.text();
+    const data = JSON.parse(txt);
+    if (data.error) throw new Error(data.error);
+    document.getElementById("err").hidden = true;
+    const key = JSON.stringify({ ...data, now: 0 });
+    STATE = data;
+    if (key !== LAST) { LAST = key; renderDesks(); renderKanban(); }
+    renderFeed(); renderHeader();
+  } catch (e) {
+    const el = document.getElementById("err"); el.hidden = false; el.textContent = "Không đọc được trạng thái: " + e.message;
+  }
+}
+window.addEventListener("resize", () => STATE && renderFlows());
+tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>

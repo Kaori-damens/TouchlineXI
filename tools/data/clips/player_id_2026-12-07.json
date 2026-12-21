@@ -1,0 +1,97 @@
+[
+  {
+    "away": "ned",
+    "ball_model": 2,
+    "cap": "PLAYER ID · TOUCHLINE TURBO · Carlos · 20'",
+    "flair": true,
+    "frm": 77.7,
+    "half": 180,
+    "home": "bra",
+    "meta": "dur=1.30s miny=0.20 maxy=2.45 GOAL!",
+    "name": "pid_01_touchline_turbo",
+    "no_replay": true,
+    "rep": 80.0,
+    "seed": 4,
+    "tg": 80.0,
+    "until": 88.2,
+    "vers": [
+      "sach"
+    ]
+  },
+  {
+    "away": "bra",
+    "ball_model": 2,
+    "cap": "PLAYER ID · PHENOMENO BURST · Ronaldo · 56'",
+    "flair": true,
+    "frm": 230.8,
+    "half": 180,
+    "home": "fra",
+    "meta": "dur=1.10s dist=7.8m GOAL!",
+    "name": "pid_02_phenomeno_burst",
+    "no_replay": true,
+    "rep": 233.1,
+    "seed": 2,
+    "tg": 233.1,
+    "until": 238.5,
+    "vers": [
+      "sach"
+    ]
+  },
+  {
+    "away": "bra",
+    "ball_model": 2,
+    "cap": "PLAYER ID · JOGA BONITO · Ronaldinho · 13'",
+    "flair": true,
+    "frm": 53.5,
+    "half": 180,
+    "home": "fra",
+    "meta": "dur=1.33s GOAL!",
+    "name": "pid_03_joga_bonito",
+    "no_replay": true,
+    "rep": 55.8,
+    "seed": 2,
+    "tg": 55.8,
+    "until": 63.5,
+    "vers": [
+      "sach"
+    ]
+  },
+  {
+    "away": "ned",
+    "ball_model": 2,
+    "cap": "PLAYER ID · CUT INSIDE & CURL · Robben · 43'",
+    "flair": true,
+    "frm": 168.5,
+    "half": 180,
+    "home": "bra",
+    "meta": "curl_tag=curl inv_carry",
+    "name": "pid_04_cut_inside",
+    "no_replay": true,
+    "rep": 170.8,
+    "seed": 1,
+    "tg": 170.8,
+    "until": 176.8,
+    "vers": [
+      "sach"
+    ]
+  },
+  {
+    "away": "bra",
+    "ball_model": 2,
+    "cap": "PLAYER ID · LA PAUSA · Zidane · 18'",
+    "flair": true,
+    "frm": 72.7,
+    "half": 180,
+    "home": "fra",
+    "meta": "evades=2 x=57.9",
+    "name": "pid_05_la_pausa",
+    "no_replay": true,
+    "rep": 75.0,
+    "seed": 6,
+    "tg": 75.0,
+    "until": 78.7,
+    "vers": [
+      "sach"
+    ]
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "path": "scripts\\main.gd",
+    "before": "CE8AC7603A940CC4A298308C89486859F8B61D82A9D9E6BC05BFFE7148799F2E",
+    "after": "7B8CB870551D66368DF411FD7FAA47A3710CEBE078B54A3A35F675DBEB95D018",
+    "bytes": 8749
+  },
+  {
+    "path": "scripts\\data\\cfg.gd",
+    "before": "A08D7BA0BF905FDD80B1E810070E7EF74EE8555CEB1D2998451540083B54E7C6",
+    "after": "90DAF71CE82C573BB5F31DFB71637CBB65DD733A63311429DEEF56E8E48B5CA1",
+    "bytes": 22720
+  },
+  {
+    "path": "scripts\\data\\coaches.gd",
+    "before": null,
+    "after": "32F34ACA58FB83979B81C31C2F7357A9EBC61280A0A3C2716E562FE458D0722D",
+    "bytes": 1585
+  },
+  {
+    "path": "scripts\\data\\coaches.gd.uid",
+    "before": null,
+    "after": "5E8A7FF159D43F2FD891F8C8361A45D011AEC287E21EFD7763B76D5E302B745B",
+    "bytes": 20
+  },
+  {
+    "path": "scripts\\data\\content_series.gd",
+    "before": null,
+    "after": "BEDF126322FD7838A3E61DEA4F49CD4E64C3F131D7B69422D276A5844EA4B718",
+    "bytes": 3564
+  },
+  {
+    "path": "scripts\\data\\content_series.gd.uid",
+    "before": null,
+    "after": "0CDA877775F8A154B358005979285C055D09B6A58A9B6857BA0F914B1D6AE618",
+    "bytes": 20
+  },
+  {
+    "path": "scripts\\data\\highlights.gd",
+    "before": null,
+    "after": "208FE84EC125ECB21BAAB96AC285B649396EBE95D6D29E3CBFEB320C70D006A5",
+    "bytes": 1663
+  },
+  {
+    "path": "scripts\\data\\highlights.gd.uid",
+    "before": null,
+    "after": "A569EA83914C48CF2A5472A25725D9ED8FB345B33CD2C91DDDE534442FFB4DF3",
+    "bytes": 20
+  },
+  {
+    "path": "scripts\\data\\replays.gd",
+    "before": "79BB3888BAE9E69644AD005A406F35D5C6FD18CA8104A68503AAA8780603D32E",
+    "after": "382623123BDAEF66C7BEEE8C8D0B063B943A522028DB1FC8213190679CE11087",
+    "bytes": 3620
+  },
+  {
+    "path": "scripts\\sim\\commentary.gd",
+    "before": null,
+    "after": "244C6FBDA308A4B730B6DE6F8379EF2B9390DFAE385BE826559FE11D03CB7E32",
+    "bytes": 5659
+  },
+  {
+    "path": "scripts\\sim\\commentary.gd.uid",
+    "before": null,
+    "after": "8E9EC4B7A402891C3039E9320C1FF09D50EA0187BD63B13D62C82BDD2F6F06B0",
+    "bytes": 19
+  },
+  {
+    "path": "scripts\\sim\\manager.gd",
+    "before": "F50C46126ECB1B2261323A71E4376AB0D62871D0978261838A392343A5A85B96",
+    "after": "A9C2FF19D44C2F5C1366D340C198AB6BD66FB72401FFD358A95AD791B0E86E4D",
+    "bytes": 26225
+  },
+  {
+    "path": "scripts\\sim\\match.gd",
+    "before": "F2D0689901A8DADB75F17F3825088A382205BE5497F7072B8AB0A20C64E146BB",
+    "after": "C2729655FFE0928B58BE7AA41B1AFF8C08CC149126ED3FBE3E80CF58A52A234F",
+    "bytes": 112883
+  },
+  {
+    "path": "scripts\\sim\\mteam.gd",
+    "before": "126D961C6DF9A0F21A84406B93F9D18065CAB2800CDBEB43C9B65FEEDBF413BB",
+    "after": "3419DC81C39BD3303401C9B5A9B561034083863DF75B3198B331FD2308628C59",
+    "bytes": 4022
+  },
+  {
+    "path": "scripts\\ui\\highlight_desk.gd",
+    "before": null,
+    "after": "4C618EFF2B8B8128C36D23092D212E0933D389CD16A0442605096C74399F4593",
+    "bytes": 7763
+  },
+  {
+    "path": "scripts\\ui\\highlight_desk.gd.uid",
+    "before": null,
+    "after": "7D8630CB68F89DE994B17BAE51C4B62B2AE098C2ED0D78C20FB64B479E75A0FA",
+    "bytes": 20
+  },
+  {
+    "path": "scripts\\ui\\highlight_export.gd",
+    "before": null,
+    "after": "711EBE7CD482674978547AF53CF911F81E1147D1AF3BD8A467F1E39CC5B71015",
+    "bytes": 5563
+  },
+  {
+    "path": "scripts\\ui\\highlight_export.gd.uid",
+    "before": null,
+    "after": "8E5045C172D47A27A79D883A09E451B0D96FCC278B2D4542C9A67ECA7E7AE031",
+    "bytes": 19
+  },
+  {
+    "path": "scripts\\ui\\match_screen.gd",
+    "before": "9C6FC52670B215FDFD83E7F9731E2312457650211B231BC4D50B35F39D2F152C",
+    "after": "07ABC4C82BC93FCE6D0B2DF804BF2B3F54B0B6BF5EA7E17583DAA48697A47D05",
+    "bytes": 17903
+  },
+  {
+    "path": "scripts\\ui\\menu_screen.gd",
+    "before": "716A0EA34DEB282AFAF9ADCA28E6086E294F3C489CF003538CFA3DCBFAE34BD3",
+    "after": "E71F51D571A9DD1F645C65D6B1A0DDEECE594F69744295213B42CF365C05A2CF",
+    "bytes": 12942
+  },
+  {
+    "path": "scripts\\ui\\result_screen.gd",
+    "before": "899CD675D18609F8FB74EAA5F50C38342C3EB4339733C58B138CF38E7A22118F",
+    "after": "97245AB86B18313B95A0097197D55EBA71821192B04F42894984CC62107FDDB5",
+    "bytes": 11641
+  },
+  {
+    "path": "scripts\\ui\\series_screen.gd",
+    "before": null,
+    "after": "85816E4E7413BB986C1C6489458DC3A2A17786BE5272C01355C9D27EE5DEBEEE",
+    "bytes": 6269
+  },
+  {
+    "path": "scripts\\ui\\series_screen.gd.uid",
+    "before": null,
+    "after": "9B6F022BDAC3C666E40904FEC332E299114D4940551A81A4BC98B5B9E2550C41",
+    "bytes": 20
+  },
+  {
+    "path": "scripts\\view\\match_audio.gd",
+    "before": null,
+    "after": "FB1E3A7BABA562D3EF93F0305C4DF66BB14AADEC9783B3BB80E58F8CAEADF790",
+    "bytes": 2030
+  },
+  {
+    "path": "scripts\\view\\match_audio.gd.uid",
+    "before": null,
+    "after": "B4D5635216766EE0C28B4801D843CD8CF85BE956E9708040B4B023C5087CC2ED",
+    "bytes": 19
+  },
+  {
+    "path": "tools\\record.gd",
+    "before": "5F676AD51E12BD146155E13163CE55FFD9E22B1BDB62354C61E712D75B35D6F1",
+    "after": "300DDF271F4BC321539BDB8DC339DCB0008561ACE2711E7DFDF425D182AB934C",
+    "bytes": 5370
+  },
+  {
+    "path": "tools\\sim.gd",
+    "before": "A4EE017D6B487B97EF8B9F5C206BA53D221D6953782F5F97E46A4B34587CD08A",
+    "after": "A4D75E18AFBE8FC071F8C295D7C1B80C42356E5EEA1051BED8328D21FC4F1450",
+    "bytes": 17531
+  },
+  {
+    "path": "tools\\probe.gd",
+    "before": "982A89B7B8CBDC3CEC11FC8CD4DB3159AA9D2FC40D93178F635C7089D6BFC616",
+    "after": "47F7150F96F7FF6529E9B553D37D0E39D834ACC599AAA0074B771834AA2A60AF",
+    "bytes": 169371
+  },
+  {
+    "path": "tools\\shot.gd",
+    "before": "135F83205484FC115493B4E6F7681B8AE476D6DB20C62FD84154D599B1EA1DD4",
+    "after": "B18195595D4012AA9C61B28ECDE1D3FEB56DD57B0E1B0403FE92A3DA240F4541",
+    "bytes": 8995
+  },
+  {
+    "path": "tools\\content_check.gd",
+    "before": null,
+    "after": "5114C37BD4111D938F1CC07842F431407B61B9C22E16208C7787C47F74AFFB5B",
+    "bytes": 10012
+  },
+  {
+    "path": "tools\\content_check.gd.uid",
+    "before": null,
+    "after": "6AC423B9F256C8616F7D87E3FB0C7E1658D92B2CA2841FE0E0B5679C7FAA51E5",
+    "bytes": 20
+  },
+  {
+    "path": "tools\\render_highlight.gd",
+    "before": null,
+    "after": "3D34DB280B0A856F16EDF646E6A8DDE3D416DD3563E2215E6AA2A68E54B43664",
+    "bytes": 1564
+  },
+  {
+    "path": "tools\\render_highlight.gd.uid",
+    "before": null,
+    "after": "A467315E19E840AEC6E9AAB9D2CAFACCFD10D81DDF2C0DCBC46BA4DE16CDF920",
+    "bytes": 19
+  },
+  {
+    "path": "tools\\make_clips.py",
+    "before": "C0860E8567E71EC6B82F12DA4607B6ACCA0D7B3DE5E642D309936365C72EBA12",
+    "after": "A9CAFEB15A3CB8377FC805E5B68869FCCFDE567EBD4C46F5700B941024681EF8",
+    "bytes": 4280
+  },
+  {
+    "path": "tools\\make_reel.py",
+    "before": "0340D2918F5A66773A92BAAF2380FA93545F03233461972F1929899FD2E8759F",
+    "after": "6EA87C42535DEC45ADB535991D97F40FEF4AE6DDD9104591DEAC31CC9E0656FA",
+    "bytes": 4223
+  },
+  {
+    "path": "tools\\media_runtime.py",
+    "before": null,
+    "after": "95491AC222246953964B2E4FB3E034ABB3C2916D6B2CE07A4116A30D5A602A77",
+    "bytes": 609
+  },
+  {
+    "path": "tools\\bin\\.gdignore",
+    "before": null,
+    "after": "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B",
+    "bytes": 1
+  },
+  {
+    "path": "tools\\bin\\FFMPEG-LICENSE.txt",
+    "before": null,
+    "after": "41C98E1BB14DC254DF720CB47E1571D65B2D7D3F70C05FDE3A7589EEC46791A1",
+    "bytes": 2105
+  },
+  {
+    "path": "tools\\bin\\ffmpeg-win-x86_64-v7.1.exe",
+    "before": null,
+    "after": "2CE797A0F88D7F067180338FB227F7B1928EA727BD9A4D7A1D022F7C52AF71A3",
+    "bytes": 87638016
+  },
+  {
+    "path": "tools\\bin\\LICENSE",
+    "before": null,
+    "after": "ECA73421D0C905A92E952A553D4D58919C5A507C2C2C76E3C0CF9BA408C299E4",
+    "bytes": 1317
+  },
+  {
+    "path": "tools\\bin\\SOURCE.txt",
+    "before": null,
+    "after": "7F947D0358F2982BB96310A2DEB6E67615D8B88D289EC0B263EB1ED4B646BBA6",
+    "bytes": 384
+  },
+  {
+    "path": "CLAUDE.md",
+    "before": "26D7F4E7C0642F8E83FACA804D891875DC9DF7700BCF158ADAF0A425F53B7565",
+    "after": "EE1672C378A0AAF58735033E63354E1746FB261B82041F1BAC62932CB2E460C3",
+    "bytes": 102787
+  }
+]

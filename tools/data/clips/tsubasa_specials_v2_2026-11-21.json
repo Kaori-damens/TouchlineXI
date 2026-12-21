@@ -1,0 +1,137 @@
+[
+ {
+  "name": "t2_1_driveshot_Tsubasa_NED-JPN",
+  "home": "ned",
+  "away": "tsubasa",
+  "seed": 6,
+  "frm": 190.1,
+  "until": 202.6,
+  "tg": 197.1,
+  "rep": 195.1,
+  "cap": "DRIVE SHOT  ·  Tsubasa",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_2_tigershot_Hyuga_JPN-BRA",
+  "home": "tsubasa",
+  "away": "bra",
+  "seed": 3,
+  "frm": 52.6,
+  "until": 64.6,
+  "tg": 59.6,
+  "rep": 57.6,
+  "cap": "TIGER SHOT  ·  Hyuga",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_3_eagleshot_Matsuyama_NED-JPN",
+  "home": "ned",
+  "away": "tsubasa",
+  "seed": 2,
+  "frm": 192.2,
+  "until": 204.2,
+  "tg": 199.2,
+  "rep": 197.2,
+  "cap": "EAGLE SHOT  ·  Matsuyama",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_4_goldencombi4_BRA-JPN",
+  "home": "bra",
+  "away": "tsubasa",
+  "seed": 2,
+  "frm": 70.1,
+  "until": 87.1,
+  "tg": 81.1,
+  "rep": 79.1,
+  "cap": "GOLDEN COMBI ×4  ·  Tsubasa & Misaki",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_5_goldencombi5_twinshot_ENG-JPN",
+  "home": "eng",
+  "away": "tsubasa",
+  "seed": 12,
+  "frm": 55.8,
+  "until": 71.3,
+  "tg": 66.3,
+  "rep": 64.3,
+  "cap": "GOLDEN COMBI ×5  →  TWIN SHOT",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_6_skylab_Tachibana_JPN-ENG",
+  "home": "tsubasa",
+  "away": "eng",
+  "seed": 11,
+  "frm": 128.3,
+  "until": 140.8,
+  "tg": 135.8,
+  "rep": 133.8,
+  "cap": "SKYLAB HURRICANE  ·  Masao & Kazuo",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_7_sggk_Wakabayashi_JPN-BRA",
+  "home": "tsubasa",
+  "away": "bra",
+  "seed": 19,
+  "frm": 49.3,
+  "until": 60.3,
+  "tg": 55.8,
+  "rep": 53.8,
+  "cap": "SGGK  ·  Wakabayashi",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_8_faceblock_Ishizaki_JPN-ENG",
+  "home": "tsubasa",
+  "away": "eng",
+  "seed": 3,
+  "frm": 43.9,
+  "until": 54.9,
+  "tg": 50.4,
+  "rep": 48.4,
+  "cap": "FACE BLOCK  ·  Ishizaki",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ },
+ {
+  "name": "t2_9_razortackle_Soda_JPN-BRA",
+  "home": "tsubasa",
+  "away": "bra",
+  "seed": 5,
+  "frm": 46.1,
+  "until": 56.1,
+  "tg": 51.6,
+  "rep": 49.6,
+  "cap": "RAZOR TACKLE  ·  Soda",
+  "no_replay": true,
+  "vers": [
+   "sach"
+  ]
+ }
+]

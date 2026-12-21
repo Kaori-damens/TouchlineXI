@@ -1,0 +1,360 @@
+{
+ "Netherlands": [
+  {
+   "id": "88038776505238",
+   "name": "Edwin van der Sar",
+   "pos": "GK"
+  },
+  {
+   "id": "88040655690467",
+   "name": "Jaap Stam",
+   "pos": "CB"
+  },
+  {
+   "id": "106768055185192",
+   "name": "Virgil van Dijk",
+   "pos": "CB"
+  },
+  {
+   "id": "88038776506699",
+   "name": "Ronald Koeman",
+   "pos": "CB"
+  },
+  {
+   "id": "89132382592939",
+   "name": "Stefan de Vrij",
+   "pos": "CB"
+  },
+  {
+   "id": "88044145277054",
+   "name": "G. van Bronckhorst",
+   "pos": "LB"
+  },
+  {
+   "id": "17592186179048",
+   "name": "Frank Rijkaard",
+   "pos": "DMF"
+  },
+  {
+   "id": "88045755827099",
+   "name": "Edgar Davids",
+   "pos": "DMF"
+  },
+  {
+   "id": "17592991351709",
+   "name": "Clarence Seedorf",
+   "pos": "CMF"
+  },
+  {
+   "id": "88038776506440",
+   "name": "Mark van Bommel",
+   "pos": "CMF"
+  },
+  {
+   "id": "17592186179051",
+   "name": "Johan Cruyff",
+   "pos": "SS"
+  },
+  {
+   "id": "17592186179034",
+   "name": "Dennis Bergkamp",
+   "pos": "SS"
+  },
+  {
+   "id": "88040655687168",
+   "name": "Dirk Kuyt",
+   "pos": "RWF"
+  },
+  {
+   "id": "17592186179049",
+   "name": "Marco van Basten",
+   "pos": "CF"
+  },
+  {
+   "id": "88041460993514",
+   "name": "Ruud Gullit",
+   "pos": "CF"
+  },
+  {
+   "id": "17592991485407",
+   "name": "Ruud van Nistelrooij",
+   "pos": "CF"
+  },
+  {
+   "id": "88045755831094",
+   "name": "Wesley Sneijder",
+   "pos": "AMF"
+  },
+  {
+   "id": "106768592119926",
+   "name": "Frenkie de Jong",
+   "pos": "DMF"
+  },
+  {
+   "id": "17592186179008",
+   "name": "Patrick Kluivert",
+   "pos": "CF"
+  },
+  {
+   "id": "17592186179038",
+   "name": "Rafael van der Vaart",
+   "pos": "AMF"
+  },
+  {
+   "id": "52875610953180",
+   "name": "Bart Verbruggen",
+   "pos": "GK",
+   "fill": true
+  },
+  {
+   "id": "56162871522674",
+   "name": "Denzel Dumfries",
+   "pos": "RB",
+   "fill": true
+  },
+  {
+   "id": "56162871532700",
+   "name": "Cody Gakpo",
+   "pos": "LWF",
+   "fill": true
+  }
+ ],
+ "England": [
+  {
+   "id": "17593796657960",
+   "name": "David Seaman",
+   "pos": "GK"
+  },
+  {
+   "id": "17592186179044",
+   "name": "Sol Campbell",
+   "pos": "CB"
+  },
+  {
+   "id": "88038776505140",
+   "name": "Rio Ferdinand",
+   "pos": "CB"
+  },
+  {
+   "id": "88045487423105",
+   "name": "Gary Cahill",
+   "pos": "CB"
+  },
+  {
+   "id": "88030991876915",
+   "name": "Tony Adams",
+   "pos": "CB"
+  },
+  {
+   "id": "88035823874883",
+   "name": "Lee Dixon",
+   "pos": "RB"
+  },
+  {
+   "id": "87961735641853",
+   "name": "T. Alexander-Arnold",
+   "pos": "RB"
+  },
+  {
+   "id": "17592186179036",
+   "name": "Frank Lampard",
+   "pos": "CMF"
+  },
+  {
+   "id": "17592186178996",
+   "name": "Steven Gerrard",
+   "pos": "CMF"
+  },
+  {
+   "id": "17592186178994",
+   "name": "Paul Scholes",
+   "pos": "CMF"
+  },
+  {
+   "id": "17592186179059",
+   "name": "Paul Gascoigne",
+   "pos": "AMF"
+  },
+  {
+   "id": "88039044943928",
+   "name": "Wayne Rooney",
+   "pos": "SS"
+  },
+  {
+   "id": "17592723025966",
+   "name": "Marcus Rashford",
+   "pos": "LWF"
+  },
+  {
+   "id": "88044145348017",
+   "name": "David Beckham",
+   "pos": "RMF"
+  },
+  {
+   "id": "89135067044780",
+   "name": "Cole Palmer",
+   "pos": "RMF"
+  },
+  {
+   "id": "106787919411383",
+   "name": "Harry Kane",
+   "pos": "CF"
+  },
+  {
+   "id": "88039581945366",
+   "name": "Michael Owen",
+   "pos": "CF"
+  },
+  {
+   "id": "88033407929779",
+   "name": "Andy Cole",
+   "pos": "CF"
+  },
+  {
+   "id": "89138556700485",
+   "name": "Jude Bellingham",
+   "pos": "AMF"
+  },
+  {
+   "id": "17592186179060",
+   "name": "Bryan Robson",
+   "pos": "CMF"
+  },
+  {
+   "id": "88039850246968",
+   "name": "Steve McManaman",
+   "pos": "RMF"
+  },
+  {
+   "id": "52888227330230",
+   "name": "Jordan Pickford",
+   "pos": "GK",
+   "fill": true
+  },
+  {
+   "id": "55070607587294",
+   "name": "Luke Shaw",
+   "pos": "LB",
+   "fill": true
+  }
+ ],
+ "Brazil": [
+  {
+   "id": "17593796791755",
+   "name": "Dida",
+   "pos": "GK"
+  },
+  {
+   "id": "17593796661920",
+   "name": "Julio Cesar",
+   "pos": "GK"
+  },
+  {
+   "id": "17592186182384",
+   "name": "Aldair",
+   "pos": "CB"
+  },
+  {
+   "id": "89138019807847",
+   "name": "Gabriel Magalhaes",
+   "pos": "CB"
+  },
+  {
+   "id": "17592991485388",
+   "name": "Roberto Carlos",
+   "pos": "LB"
+  },
+  {
+   "id": "88045755861084",
+   "name": "Marcelo",
+   "pos": "LB"
+  },
+  {
+   "id": "17592186179021",
+   "name": "Cafu",
+   "pos": "RB"
+  },
+  {
+   "id": "17593796664224",
+   "name": "Maicon",
+   "pos": "RB"
+  },
+  {
+   "id": "88046292831756",
+   "name": "Edmilson",
+   "pos": "DMF"
+  },
+  {
+   "id": "17592186179066",
+   "name": "Gilberto Silva",
+   "pos": "DMF"
+  },
+  {
+   "id": "88029918294849",
+   "name": "Serginho",
+   "pos": "CMF"
+  },
+  {
+   "id": "17592186179054",
+   "name": "Zico",
+   "pos": "AMF"
+  },
+  {
+   "id": "17592186179024",
+   "name": "Ronaldinho Gaucho",
+   "pos": "AMF"
+  },
+  {
+   "id": "17592722955680",
+   "name": "Neymar Jr",
+   "pos": "LWF"
+  },
+  {
+   "id": "89131577378214",
+   "name": "Gabriel Martinelli",
+   "pos": "LWF"
+  },
+  {
+   "id": "17593796791829",
+   "name": "Paulo Sergio",
+   "pos": "RWF"
+  },
+  {
+   "id": "17592186179023",
+   "name": "Romario",
+   "pos": "CF"
+  },
+  {
+   "id": "88037166026249",
+   "name": "Adriano",
+   "pos": "CF"
+  },
+  {
+   "id": "88040387119495",
+   "name": "Pele",
+   "pos": "SS"
+  },
+  {
+   "id": "88045755829934",
+   "name": "Kaka",
+   "pos": "AMF"
+  },
+  {
+   "id": "17592186179022",
+   "name": "Rivaldo",
+   "pos": "AMF"
+  },
+  {
+   "id": "52887422015749",
+   "name": "Thiago Silva",
+   "pos": "CB",
+   "fill": true
+  },
+  {
+   "id": "52895475086249",
+   "name": "Marquinhos",
+   "pos": "CB",
+   "fill": true
+  }
+ ]
+}

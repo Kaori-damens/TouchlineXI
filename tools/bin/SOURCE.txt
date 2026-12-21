@@ -1,0 +1,6 @@
+FFmpeg 7.1 Windows essentials build, packaged by imageio-ffmpeg 0.6.0.
+Binary: ffmpeg-win-x86_64-v7.1.exe
+Distributor: https://www.gyan.dev/ffmpeg/builds/
+FFmpeg source: https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+imageio-ffmpeg: https://github.com/imageio/imageio-ffmpeg/tree/v0.6.0
+See FFMPEG-LICENSE.txt for FFmpeg's own license notice and LICENSE for the Python package notice.

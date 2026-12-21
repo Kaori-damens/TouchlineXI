@@ -1,0 +1,250 @@
+[
+ {
+  "key": "fra",
+  "name": "France",
+  "nation": "France",
+  "country_id": 208,
+  "short": "FRA",
+  "c1": "#183c92",
+  "c2": "#ffffff",
+  "fm": "4231",
+  "style": "quick_counter",
+  "adv": [
+   "counter_target"
+  ],
+  "line": 6,
+  "compact": 7,
+  "width": 7,
+  "press": 7
+ },
+ {
+  "key": "ger",
+  "name": "Germany",
+  "nation": "Germany",
+  "country_id": 210,
+  "short": "GER",
+  "c1": "#f1f1f1",
+  "c2": "#202020",
+  "fm": "4231",
+  "style": "quick_counter",
+  "adv": [
+   "gegenpress"
+  ],
+  "line": 7,
+  "compact": 7,
+  "width": 6,
+  "press": 8
+ },
+ {
+  "key": "ita",
+  "name": "Italy",
+  "nation": "Italy",
+  "country_id": 215,
+  "short": "ITA",
+  "c1": "#1875d1",
+  "c2": "#ffffff",
+  "fm": "41212",
+  "style": "long_ball_counter",
+  "adv": [
+   "deep_line"
+  ],
+  "line": 4,
+  "compact": 8,
+  "width": 5,
+  "press": 5
+ },
+ {
+  "key": "esp",
+  "name": "Spain",
+  "nation": "Spain",
+  "country_id": 236,
+  "short": "ESP",
+  "c1": "#c92436",
+  "c2": "#ffd84a",
+  "fm": "433",
+  "style": "possession",
+  "adv": [
+   "tiki_taka"
+  ],
+  "line": 8,
+  "compact": 8,
+  "width": 6,
+  "press": 8
+ },
+ {
+  "key": "por",
+  "name": "Portugal",
+  "nation": "Portugal",
+  "country_id": 228,
+  "short": "POR",
+  "c1": "#bc1f35",
+  "c2": "#188052",
+  "fm": "4231",
+  "style": "out_wide",
+  "adv": [
+   "centering_targets"
+  ],
+  "line": 6,
+  "compact": 6,
+  "width": 8,
+  "press": 6
+ },
+ {
+  "key": "arg",
+  "name": "Argentina",
+  "nation": "Argentina",
+  "country_id": 144,
+  "short": "ARG",
+  "c1": "#75b8e2",
+  "c2": "#ffffff",
+  "fm": "4231",
+  "style": "possession",
+  "adv": [
+   "tiki_taka"
+  ],
+  "line": 6,
+  "compact": 7,
+  "width": 7,
+  "press": 7,
+  "xi": [
+   "Emiliano Martinez",
+   "Marcos Acuna",
+   "Martin Demichelis",
+   "Cristian Romero",
+   "Javier Zanetti",
+   "Esteban Cambiasso",
+   "Enzo Fernandez",
+   "Angel Di Maria",
+   "Diego Maradona",
+   "Lionel Messi",
+   "Gabriel Batistuta"
+  ]
+ },
+ {
+  "key": "bel",
+  "name": "Belgium",
+  "nation": "Belgium",
+  "country_id": 197,
+  "short": "BEL",
+  "c1": "#d82035",
+  "c2": "#ffdc30",
+  "fm": "343",
+  "style": "out_wide",
+  "adv": [
+   "attacking_fullbacks"
+  ],
+  "line": 6,
+  "compact": 6,
+  "width": 8,
+  "press": 6
+ },
+ {
+  "key": "cro",
+  "name": "Croatia",
+  "nation": "Croatia",
+  "country_id": 200,
+  "short": "CRO",
+  "c1": "#e73a45",
+  "c2": "#ffffff",
+  "fm": "433",
+  "style": "possession",
+  "adv": [
+   "tiki_taka"
+  ],
+  "line": 6,
+  "compact": 7,
+  "width": 6,
+  "press": 6
+ },
+ {
+  "key": "uru",
+  "name": "Uruguay",
+  "nation": "Uruguay",
+  "country_id": 152,
+  "short": "URU",
+  "c1": "#69b9e5",
+  "c2": "#171e2b",
+  "fm": "442",
+  "style": "long_ball_counter",
+  "adv": [
+   "swarm_box"
+  ],
+  "line": 4,
+  "compact": 8,
+  "width": 6,
+  "press": 7
+ },
+ {
+  "key": "jpn",
+  "name": "Japan",
+  "nation": "Japan",
+  "country_id": 13,
+  "short": "JPN",
+  "c1": "#1651b8",
+  "c2": "#ffffff",
+  "fm": "4231",
+  "style": "possession",
+  "adv": [
+   "tiki_taka",
+   "gegenpress"
+  ],
+  "line": 7,
+  "compact": 7,
+  "width": 7,
+  "press": 8
+ },
+ {
+  "key": "tur",
+  "name": "Turkiye",
+  "nation": "Turkiye",
+  "country_id": 190,
+  "short": "TUR",
+  "c1": "#d31f36",
+  "c2": "#ffffff",
+  "fm": "4231",
+  "style": "quick_counter",
+  "adv": [
+   "counter_target"
+  ],
+  "line": 6,
+  "compact": 7,
+  "width": 7,
+  "press": 7
+ },
+ {
+  "key": "mex",
+  "name": "Mexico",
+  "nation": "Mexico",
+  "country_id": 124,
+  "short": "MEX",
+  "c1": "#08794e",
+  "c2": "#ffffff",
+  "fm": "433",
+  "style": "out_wide",
+  "adv": [
+   "centering_targets"
+  ],
+  "line": 6,
+  "compact": 6,
+  "width": 8,
+  "press": 7
+ },
+ {
+  "key": "den",
+  "name": "Denmark",
+  "nation": "Denmark",
+  "country_id": 203,
+  "short": "DEN",
+  "c1": "#c9243d",
+  "c2": "#ffffff",
+  "fm": "442",
+  "style": "out_wide",
+  "adv": [
+   "centering_targets"
+  ],
+  "line": 5,
+  "compact": 7,
+  "width": 7,
+  "press": 6
+ }
+]

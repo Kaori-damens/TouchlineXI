@@ -1,0 +1,123 @@
+[
+ {
+  "name": "01_dapphat_Beckham_29m_NED-ENG",
+  "home": "ned",
+  "away": "eng",
+  "seed": 8,
+  "frm": 227.0,
+  "until": 240.0,
+  "tg": 237.0,
+  "rep": 234.0,
+  "cap": "LONG-RANGE FREE KICK  ·  Beckham  ·  29 m"
+ },
+ {
+  "name": "02_dapphat_Koeman_29m_phut89_BRA-NED",
+  "home": "bra",
+  "away": "ned",
+  "seed": 4,
+  "frm": 344.9,
+  "until": 361.2,
+  "tg": 358.2,
+  "rep": 355.2,
+  "cap": "LONG-RANGE FREE KICK  ·  Koeman  ·  29 m  ·  89'"
+ },
+ {
+  "name": "03_sutxa_Alvarez_28m_ATM-BAR",
+  "home": "atletico",
+  "away": "barca",
+  "seed": 1,
+  "frm": 13.5,
+  "until": 26.5,
+  "tg": 23.5,
+  "rep": 20.0,
+  "cap": "SCREAMER  ·  Alvarez  ·  28 m"
+ },
+ {
+  "name": "04_sutxa_Eze_27m_ARS-INT",
+  "home": "arsenal",
+  "away": "inter",
+  "seed": 3,
+  "frm": 323.9,
+  "until": 336.9,
+  "tg": 333.9,
+  "rep": 330.4,
+  "cap": "SCREAMER  ·  Eze  ·  27 m"
+ },
+ {
+  "name": "05_tamgiac_ManCity_14chuyen_LIV-MCI",
+  "home": "liverpool",
+  "away": "mc",
+  "seed": 1,
+  "frm": 38.9,
+  "until": 61.9,
+  "tg": 58.9,
+  "rep": 51.9,
+  "cap": "TRIANGLE PLAY  ·  Man City  ·  14 passes"
+ },
+ {
+  "name": "06_tamgiac_Gullit-Gakpo-Kuyt_BRA-NED",
+  "home": "bra",
+  "away": "ned",
+  "seed": 11,
+  "frm": 92.9,
+  "until": 105.6,
+  "tg": 102.6,
+  "rep": 95.6,
+  "cap": "TRIANGLE PLAY  ·  Gullit  ·  Gakpo  ·  Kuyt"
+ },
+ {
+  "name": "07_tatdanhdau_Davies-Kane_PSG-BAY",
+  "home": "psg",
+  "away": "bayern",
+  "seed": 5,
+  "frm": 105.0,
+  "until": 118.5,
+  "tg": 115.5,
+  "rep": 112.0,
+  "cap": "CROSS & HEADER  ·  Davies  >  Kane"
+ },
+ {
+  "name": "08_tatdanhdau_Kuyt-Gullit_NED-ENG",
+  "home": "ned",
+  "away": "eng",
+  "seed": 4,
+  "frm": 139.2,
+  "until": 152.0,
+  "tg": 149.0,
+  "rep": 146.2,
+  "cap": "CROSS & HEADER  ·  Kuyt  >  Gullit"
+ },
+ {
+  "name": "09_requa3nguoi_kientao_Pele-Kaka_BRA-NED",
+  "home": "bra",
+  "away": "ned",
+  "seed": 11,
+  "frm": 136.7,
+  "until": 149.9,
+  "tg": 146.9,
+  "rep": 140.7,
+  "cap": "SOLO RUN & ASSIST  ·  Pele beats 3  >  Kaka"
+ },
+ {
+  "name": "10_requa5nguoi_ghiban_Mayulu_51m_MCI-PSG",
+  "home": "mc",
+  "away": "psg",
+  "seed": 1,
+  "frm": 239.8,
+  "until": 254.6,
+  "tg": 251.6,
+  "rep": 243.8,
+  "cap": "SOLO GOAL  ·  Mayulu beats 5  ·  51 m"
+ },
+ {
+  "name": "11_requa5nguoi_ghiban_Felix_ATM-BAR",
+  "home": "atletico",
+  "away": "barca",
+  "seed": 5,
+  "frm": 192.9,
+  "until": 207.3,
+  "tg": 204.3,
+  "rep": 196.9,
+  "cap": "SOLO GOAL  ·  Felix beats 5"
+ }
+]

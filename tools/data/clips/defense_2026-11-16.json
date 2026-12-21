@@ -1,0 +1,37 @@
+[
+ {
+  "name": "12_xoac_cuu_tren_vach_vanDijk_LIV-MCI",
+  "home": "liverpool",
+  "away": "mc",
+  "seed": 1,
+  "frm": 110.3,
+  "until": 122.8,
+  "tg": 119.3,
+  "rep": 116.3,
+  "cap": "GOAL-LINE CLEARANCE  ·  van Dijk"
+ },
+ {
+  "name": "13_xoac_lay_bong_phan_cong_Ferdinand_NED-ENG",
+  "home": "ned",
+  "away": "eng",
+  "seed": 11,
+  "frm": 197.0,
+  "until": 215.9,
+  "tg": 212.9,
+  "rep": 200.8,
+  "rep_end": 204.8,
+  "cap": "SLIDE TACKLE & COUNTER  ·  Ferdinand"
+ },
+ {
+  "name": "14_xoac_lay_bong_phan_cong_Pacho_PSG-BAY",
+  "home": "psg",
+  "away": "bayern",
+  "seed": 9,
+  "frm": 186.8,
+  "until": 201.9,
+  "tg": 198.9,
+  "rep": 190.6,
+  "rep_end": 194.6,
+  "cap": "SLIDE TACKLE & COUNTER  ·  Pacho"
+ }
+]
