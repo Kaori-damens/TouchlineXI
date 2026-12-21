@@ -40,7 +40,7 @@ window.__D = {};
   for (const p of Object.values(byName)) __D[p.id] = await __get('/api/public/players/' + p.id);
   window.__Ddone = true;
 })();
-// Xuất cho tools/legends.py pick:
+// Xuất cho tools/data/legends.py pick:
 // JSON.stringify({L: Object.values(__L), D: Object.fromEntries(Object.entries(__D).map(([k, x]) => [k, {name: x.name, countryId: x.countryId, team: x.team, datapackId: x.datapackId}]))})
 
 // ── 3. Chỉ số MAX CẤP — trang thẻ tự tính (nút MAX rồi SMART). Trang chặn iframe → chuyển trang bằng router Next.js ──
@@ -66,4 +66,4 @@ window.__readMax = async (id, pos) => {
 // Chạy cho danh sách IDS = [[id, pos], …] lấy từ tools/data/legends_picks.json:
 // window.__DET = {}; window.__MAX = {};
 // for (const [id, pos] of IDS) { __DET[id] = await __get('/api/public/players/' + id); __MAX[id] = await __readMax(id, pos); }
-// Xuất cho tools/legends.py merge:  JSON.stringify({DET: __DET, MAX: __MAX})
+// Xuất cho tools/data/legends.py merge:  JSON.stringify({DET: __DET, MAX: __MAX})

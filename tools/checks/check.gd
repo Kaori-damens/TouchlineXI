@@ -1,7 +1,7 @@
 extends MainLoop
 
 ## Nạp mọi script để bắt lỗi biên dịch (import không báo hết).
-##   "/c/Godot/Godot_v4.7-stable_win64_console.exe" --headless --path . --script tools/check.gd
+##   "/c/Godot/Godot_v4.7-stable_win64_console.exe" --headless --path . --script tools/checks/check.gd
 
 func _initialize() -> void:
 	var bad := 0

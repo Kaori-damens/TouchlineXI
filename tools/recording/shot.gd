@@ -3,7 +3,7 @@ extends SceneTree
 ## ═══════════════════════════════════════════════════════════════════════════
 ## CHỤP MÀN HÌNH — soi giao diện + hành vi trận bằng mắt
 ## ═══════════════════════════════════════════════════════════════════════════
-##   "/c/Godot/Godot_v4.7-stable_win64.exe" --path . --script tools/shot.gd -- [ui] [home=barca away=inter] [at=20,40] [seq=30:2:6] [seed=1]
+##   "/c/Godot/Godot_v4.7-stable_win64.exe" --path . --script tools/recording/shot.gd -- [ui] [home=barca away=inter] [at=20,40] [seq=30:2:6] [seed=1]
 ##   ui    : chụp menu, chiến thuật trước trận, overlay chỉ đạo, kết quả
 ##   flow [spect] [swap] : chạy trận bằng vòng lặp thật (spect = chế độ 2 HLV máy, swap = bấm đổi đội lúc nghỉ giữa hiệp)
 ##   at=   : chụp màn trận ở các giây mô phỏng

@@ -1,6 +1,6 @@
 """Ghép các clip highlight thành 1 video: trước mỗi clip là màn chữ 3 s "#n: …" (+ dòng nhỏ: trận · phút).
-python -X utf8 tools/make_reel.py                                         →   videos/hl/TONG_HOP_14_highlight.mp4 (REEL bên dưới)
-python -X utf8 tools/make_reel.py tools/data/clips/tsubasa_reel.json      →   {"out": …, "items": [[clip, chữ lớn, dòng nhỏ], …]}
+python -X utf8 tools/recording/make_reel.py                                         →   videos/hl/TONG_HOP_14_highlight.mp4 (REEL bên dưới)
+python -X utf8 tools/recording/make_reel.py tools/data/clips/tsubasa_reel.json      →   {"out": …, "items": [[clip, chữ lớn, dòng nhỏ], …]}
 clip = tên file trong videos/hl, bản _sach."""
 import json, os, subprocess, sys
 from media_runtime import ROOT, GODOT, FF

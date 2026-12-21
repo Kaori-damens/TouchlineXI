@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Dựng data/clubs.json từ thẻ eFootball đã cào (repo BenchBoss) + các CLB hư cấu trình độ thấp hơn.
 
-    python tools/build_clubs.py [đường_dẫn_efootball_trending.json]
+    python tools/data/build_clubs.py [đường_dẫn_efootball_trending.json]
 
 - Mỗi CLB: khử trùng theo tên (giữ thẻ mới nhất / OVR cao nhất).
 - Cầu thủ xuất hiện ở nhiều CLB đã chọn → về CLB của thẻ mới nhất.
@@ -17,10 +17,11 @@
 import random
 import json
 import os
+from pathlib import Path
 import sys
 import collections
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[2]
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     ROOT, '..', 'BenchBoss', 'data', 'efootball_trending.json')
 OUT = os.path.join(ROOT, 'data', 'clubs.json')
@@ -212,13 +213,13 @@ def main():
         print(f"{c['name']:<18} {len(players)} cầu thủ, OVR TB {sum(p['ovr'] for p in players)/len(players):.1f}"
               f"{'  (bù ' + str(sum(1 for p in players if p.get('loan'))) + ')' if any(p.get('loan') for p in players) else ''}")
     out.extend(nat_clubs())
-    # Các đội anime Captain Tsubasa (dữ liệu dựng tay + tuyệt chiêu, tools/tsubasa_team.py + tsubasa_rivals.py)
+    # Các đội anime Captain Tsubasa (dữ liệu dựng tay + tuyệt chiêu, tools/data/tsubasa_team.py + tsubasa_rivals.py)
     import tsubasa_team
     for tc in tsubasa_team.clubs():
         out.append(tc)
         top11 = sorted(p['ovr'] for p in tc['players'])[-11:]
         print(f"{tc['name']:<18} {len(tc['players'])} cầu thủ (anime, tuyệt chiêu), OVR TB 11 cao nhất {sum(top11)/11:.1f}")
-    # 7 đội anime Blue Lock (NEL + U-20, hệ thống Ego Weapons, tools/blue_lock_team.py)
+    # 7 đội anime Blue Lock (NEL + U-20, hệ thống Ego Weapons, tools/data/blue_lock_team.py)
     import blue_lock_team
     for bc in blue_lock_team.clubs():
         out.append(bc)

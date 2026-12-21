@@ -12,7 +12,7 @@ static func choose(m: Match, p: MPlayer, kind: String, distance: float, pressure
 	if not enabled(m) or not ["shot", "freekick"].has(kind) or pressure_ > 0.8 or p.stamina < 25.0:
 		return ""
 	if kind == "shot" and Cfg.FORCE_CURL != 0:
-		return "" # Giữ phép đo ép/cấm cứa lòng của tools/sim.gd.
+		return "" # Giữ phép đo ép/cấm cứa lòng của tools/simulation/sim.gd.
 	var choices: Array = []
 	if kind == "freekick":
 		if p.tv("knuckle") > 0.0 and distance >= 23.0 and distance <= 38.0:

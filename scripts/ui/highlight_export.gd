@@ -45,7 +45,7 @@ func _run(args: Dictionary) -> Dictionary:
 		var avi := base + ".avi"
 		var mp4 := base + ".mp4"
 		var output: Array = []
-		var exit_code := OS.execute(args["godot"], PackedStringArray(["--path", args["root"], "--resolution", "1600x900", "--write-movie", avi, "--fixed-fps", "30", "--script", "tools/render_highlight.gd", "--", "job=" + String(args["job"]), "index=" + str(i)]), output, true)
+		var exit_code := OS.execute(args["godot"], PackedStringArray(["--path", args["root"], "--resolution", "1600x900", "--write-movie", avi, "--fixed-fps", "30", "--script", "tools/recording/render_highlight.gd", "--", "job=" + String(args["job"]), "index=" + str(i)]), output, true)
 		log_lines.append("Render %d (%d): %s" % [i + 1, exit_code, "\n".join(output)])
 		if exit_code != 0 or not FileAccess.file_exists(avi):
 			return _fail(out_dir, log_lines, "Không render được clip %d." % (i + 1))

@@ -3,7 +3,7 @@ extends SceneTree
 ## ═══════════════════════════════════════════════════════════════════════════
 ## QUAY VIDEO 1 TRẬN CHẾ ĐỘ 2 HLV MÁY — Movie Maker của Godot, trận tất định theo seed
 ## ═══════════════════════════════════════════════════════════════════════════
-##   "/c/Godot/Godot_v4.7-stable_win64.exe" --path . --resolution 1920x1080 --write-movie videos/tran.avi --fixed-fps 60 --script tools/record.gd -- home=arsenal away=mc seed=7 half=180 fps=60
+##   "/c/Godot/Godot_v4.7-stable_win64.exe" --path . --resolution 1920x1080 --write-movie videos/raw/tran.avi --fixed-fps 60 --script tools/recording/record.gd -- home=arsenal away=mc seed=7 half=180 fps=60
 ##   half=  : giây mô phỏng / hiệp (180 = trận 6 phút, giống nút "6 phút" ở menu)
 ##   speed= : tốc độ trận (mặc định 1) · ht= giây dừng ở màn nghỉ giữa hiệp (5) · end= giây ở màn kết quả (6) · intro= giây trước giao bóng (1.5)
 ##   layer  : giữ lớp "Phân tích" khi quay (mặc định TẮT cho video sạch) · thêm `--resolution 1920x1080` để quay Full HD

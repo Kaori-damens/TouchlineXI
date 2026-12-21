@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import shutil
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 GODOT = os.environ.get("GODOT", r"C:\Godot\Godot_v4.7-stable_win64.exe")
 _bundled = sorted((ROOT / "tools" / "bin").glob("ffmpeg*.exe"))
 FF = str(_bundled[0]) if _bundled else shutil.which("ffmpeg")

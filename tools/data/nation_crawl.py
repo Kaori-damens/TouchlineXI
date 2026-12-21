@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Mở rộng tuyển: plan → crawl trang công khai → nhập MAX+SMART → finalize.
 
-python -X utf8 tools/nation_crawl.py plan [trending.json]
-python -X utf8 tools/nation_crawl.py crawl
-python -X utf8 tools/nation_crawl.py finalize
+python -X utf8 tools/data/nation_crawl.py plan [trending.json]
+python -X utf8 tools/data/nation_crawl.py crawl
+python -X utf8 tools/data/nation_crawl.py finalize
 
 Không suy diễn chỉ số MAX từ OVR. Cần dữ liệu MAX+SMART đọc trên trang thẻ,
 lưu tools/data/nations_max.json; không đủ 26 chỉ số thì dừng trước khi ghép.
@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'tools' / 'data'
 REGISTRY = DATA / 'national_teams.json'
 PLAN = DATA / 'nations_plan.json'

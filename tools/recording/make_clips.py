@@ -1,5 +1,5 @@
 """Quay + dựng clip highlight TouchlineXI.
-python -X utf8 tools/make_clips.py tools/data/clips/highlights_2026-11-16.json [chỉ_tên1,tên2]
+python -X utf8 tools/recording/make_clips.py tools/data/clips/highlights_2026-11-16.json [chỉ_tên1,tên2]
 Mỗi spec: {name, home, away, seed, frm, until, tg (giây mô phỏng khoảnh khắc chính: bàn / pha cứu), rep (giây mô phỏng bắt đầu replay), [rep_end], cap (chú thích đầu clip)}
 Ra videos/hl/<name>_sach.mp4 + _phantich.mp4: phần chính (từ frm) + phát lại 0.5x (rep → bàn + 1.2 s)."""
 import json, os, re, subprocess, sys
@@ -18,7 +18,7 @@ for sp in specs:
         if os.path.exists(base + '.mp4'):
             print('đã có', base)
             continue
-        cmd = [GODOT, '--path', '.', '--write-movie', base + '.avi', '--fixed-fps', '60', '--script', 'tools/record.gd', '--',
+        cmd = [GODOT, '--path', '.', '--write-movie', base + '.avi', '--fixed-fps', '60', '--script', 'tools/recording/record.gd', '--',
                'home=' + sp['home'], 'away=' + sp['away'], 'seed=%d' % sp['seed'], 'half=%s' % sp.get('half', 180), 'fps=60',
                'from=%.1f' % sp['frm'], 'until=%.1f' % sp['until'], 'end=0.5']
         cmd += ['hcoach=' + sp.get('hcoach', 'auto'), 'acoach=' + sp.get('acoach', 'auto'),

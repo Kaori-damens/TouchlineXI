@@ -4,10 +4,10 @@ extends MainLoop
 ## SIM HEADLESS — chạy trận không hình để kiểm engine + cân bằng chiến thuật
 ## ═══════════════════════════════════════════════════════════════════════════
 ##   G="/c/Godot/Godot_v4.7-stable_win64_console.exe"
-##   $G --headless --path . --script tools/sim.gd -- mode=match home=barca away=inter seed=3 [v]
-##   $G --headless --path . --script tools/sim.gd -- mode=batch n=8 home=real away=real hs=quick_counter as=possession
-##   $G --headless --path . --script tools/sim.gd -- mode=styles n=6 club=real     (mỗi lối chơi vs Cân bằng, cùng 1 đội)
-##   $G --headless --path . --script tools/sim.gd -- mode=trace home=barca away=inter sec=60   (in vị trí mỗi 2 s)
+##   $G --headless --path . --script tools/simulation/sim.gd -- mode=match home=barca away=inter seed=3 [v]
+##   $G --headless --path . --script tools/simulation/sim.gd -- mode=batch n=8 home=real away=real hs=quick_counter as=possession
+##   $G --headless --path . --script tools/simulation/sim.gd -- mode=styles n=6 club=real     (mỗi lối chơi vs Cân bằng, cùng 1 đội)
+##   $G --headless --path . --script tools/simulation/sim.gd -- mode=trace home=barca away=inter sec=60   (in vị trí mỗi 2 s)
 ## Tham số chiến thuật: hs=/as= lối chơi · hf=/af= sơ đồ · hadv=a,b / aadv=… · hl= hc= hw= hp= (line/compact/width/press)
 ## ⚠️ extends MainLoop (extends Node thì --script treo). Đổi class_name → --import trước.
 

@@ -1,7 +1,7 @@
 class_name DB
 extends RefCounted
 
-## Đọc data/clubs.json (sinh bằng tools/build_clubs.py từ thẻ eFootball).
+## Đọc data/clubs.json (sinh bằng tools/data/build_clubs.py từ thẻ eFootball).
 
 static var clubs: Array = []
 static var _loaded := false

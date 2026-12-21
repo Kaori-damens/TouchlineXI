@@ -6,6 +6,10 @@ driveShot (Tsubasa) · goldenCombi (Tsubasa + Misaki) · tigerShot (Hyuga) · sk
 sggk (Wakabayashi) · faceBlock (Ishizaki) · razorTackle (Soda) · eagleShot (Matsuyama).
 """
 
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
 STAT_ORDER = ['oaw', 'bct', 'dri', 'tpo', 'lpa', 'lof', 'fin', 'hea', 'spk', 'cur', 'spd', 'acc', 'kpw', 'jmp', 'phy', 'bal',
               'sta', 'daw', 'bwi', 'trb', 'agg', 'gaw', 'gca', 'gcl', 'gre', 'gra']
 
@@ -133,8 +137,8 @@ def _p_team(team_idx, num, name, short, pos, alt, style, ovr, h, foot, tpl, ov, 
 
 
 def _load_valid_traits():
-    import os, re
-    tpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts', 'data', 'traits.gd')
+    import re
+    tpath = ROOT / 'scripts' / 'data' / 'traits.gd'
     txt = open(tpath, encoding='utf-8').read()
     m = re.search(r'const DEFS := \{(.*?)\n\}', txt, re.S)
     if not m:
@@ -143,8 +147,8 @@ def _load_valid_traits():
 
 
 def _load_valid_playstyles():
-    import os, re
-    tpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts', 'data', 'tac.gd')
+    import re
+    tpath = ROOT / 'scripts' / 'data' / 'tac.gd'
     txt = open(tpath, encoding='utf-8').read()
     m = re.search(r'const PLAYSTYLES := \{(.*?)\n\}', txt, re.S)
     if not m:

@@ -2,15 +2,16 @@
 """Thu thập & cân bằng dữ liệu huyền thoại thiếu từ FC Online / FO4 (fcoplayers.com)
 về đúng hệ quy chiếu chỉ số, OVR, playstyle và skill của TouchlineXI (eFootball MAX+SMART).
 
-    python -X utf8 tools/fco_legends.py crawl
-    python -X utf8 tools/fco_legends.py build
-    python -X utf8 tools/fco_legends.py audit
+    python -X utf8 tools/data/fco_legends.py crawl
+    python -X utf8 tools/data/fco_legends.py build
+    python -X utf8 tools/data/fco_legends.py audit
 """
 import argparse
 import collections
 import json
 import math
 import os
+from pathlib import Path
 import re
 import statistics
 import time
@@ -19,7 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[2]
 DATA = os.path.join(ROOT, 'tools', 'data')
 MANIFEST = os.path.join(DATA, 'fco_manifest.json')
 RAW = os.path.join(DATA, 'fco_raw.json')

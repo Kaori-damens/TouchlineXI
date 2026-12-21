@@ -1,22 +1,23 @@
 # -*- coding: utf-8 -*-
 """Đội tuyển huyền thoại từ efhub — bước offline (phần cào chạy trong tab efhub, xem tools/data/efhub_scrape.js).
 
-    python -X utf8 tools/legends.py pick   tools/data/legends_dump.json  tools/data/legends_picks.json
-    python -X utf8 tools/legends.py merge  tools/data/legends_picks.json tools/data/legends_max.json
+    python -X utf8 tools/data/legends.py pick   tools/data/legends_dump.json  tools/data/legends_picks.json
+    python -X utf8 tools/data/legends.py merge  tools/data/legends_picks.json tools/data/legends_max.json
 
 - pick : từ danh sách thẻ Legend / Epic / Big Time / Show Time (L) + chi tiết (D, lấy countryId) → chọn 23 người / đội
          theo khung vị trí, mỗi người 1 thẻ OVR cao nhất; chỉ người có thẻ huyền thoại (Legend / Epic / Big Time).
          FILL / DROP bên dưới: bù vị trí efhub không có huyền thoại bằng thẻ Trending cùng quốc tịch, bỏ cầu thủ hư cấu.
-- Các tuyển mở rộng: tools/nation_crawl.py; pick giữ thêm đội đã có trong nations_plan.json.
+- Các tuyển mở rộng: tools/data/nation_crawl.py; pick giữ thêm đội đã có trong nations_plan.json.
 - merge: picks + chi tiết API + chỉ số MAX CẤP (nút MAX + SMART trên trang thẻ) → tools/data/efhub_legends.json,
-         rồi chạy `python -X utf8 tools/build_clubs.py` để dựng lại data/clubs.json.
+         rồi chạy `python -X utf8 tools/data/build_clubs.py` để dựng lại data/clubs.json.
 """
 import collections
 import json
 import os
+from pathlib import Path
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[2]
 OUT = os.path.join(ROOT, 'tools', 'data', 'efhub_legends.json')
 NATIONS = ['Netherlands', 'England', 'Brazil']
 LEGEND_TYPES = {4, 5, 7}            # 4 Legend · 5 Epic · 7 Big Time (8 Show Time chỉ lấy khi người đó có thẻ huyền thoại)
