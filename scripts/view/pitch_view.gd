@@ -13,10 +13,8 @@ var sc := 10.0
 var origin := Vector2.ZERO
 var font: Font
 var _t := 0.0
-var _trail: Array = []          # vị trí bóng gần đây (thế giới) để vẽ vệt — thấy rõ đường cong
 var _trail_col := Color.WHITE
 var _ball_phase := 0.0          # pha xoay hoa văn bóng
-var _ball_dir := Vector2.RIGHT
 var _last_ball := Vector2.ZERO
 
 const GRASS_A := Color("#2f7d3a")
@@ -28,6 +26,7 @@ const BL_IMPACTS := [
 ]
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents = true
 	font = ThemeDB.fallback_font
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -52,12 +51,8 @@ func _update_ball_fx() -> void:
 	var bp := b.prev_pos.lerp(b.pos, alpha)
 	var mv := bp - _last_ball
 	var dlen := mv.length()
-	if dlen > 6.0:
-		_trail.clear()
-	elif dlen > 0.0005:
-		if b.flight_style != "knuckle":
-			_ball_phase = fmod(_ball_phase + dlen / 0.7, 1.0)
-		_ball_dir = mv / dlen
+	if dlen <= 6.0 and dlen > 0.0005 and b.flight_style != "knuckle":
+		_ball_phase = fmod(_ball_phase + dlen / 0.7, 1.0)
 	_last_ball = bp
 	_trail_col = Color(1, 0.85, 0.3) if b.curl_tag == "trivela" else (Color(0.6, 0.95, 1.0) if b.curl_tag == "curl" or b.curl_tag == "fk" else Color(1, 1, 1))
 	if b.special != "" and Specials.TRAIL.has(b.special) and (Cfg.BL_FX or not b.special.begins_with("bl_")):
@@ -195,9 +190,8 @@ func _draw_goal_net(side: int, gx: float, lw: float) -> void:
 	draw_line(w2s(Vector2(gx, y1)), back_pts[-1], Color(1, 1, 1, 0.9), lw)
 	draw_polyline(back_pts, Color(1, 1, 1, 0.9), lw)
 	draw_line(w2s(Vector2(gx, y0)), w2s(Vector2(gx, y1)), Color(1, 1, 1, 0.95), lw)
-	if not ripple.is_empty() and r_age < 0.45:
-		var fa := 1.0 - r_age / 0.45
-		draw_arc(w2s(Vector2(gx + s_out * 0.6, hit_y)), sc * (0.6 + r_age * 3.5), 0, TAU, 24, Color(1.0, 0.95, 0.7, 0.75 * fa), 2.0)
+	if not ripple.is_empty() and r_age < 0.75:
+		PixelArt.fx(self, PixelArt.GOAL, w2s(Vector2(gx, hit_y)), sc * 9.0, r_age / 0.75)
 
 # ─── Lớp chiến thuật ──────────────────────────────────────────────────────────
 
@@ -213,7 +207,9 @@ func _team_col(T: MTeam) -> Color:
 	return T.c1
 
 func _draw_players() -> void:
-	var r := maxf(7.0, 1.12 * sc)
+	# Hiển thị đủ 26 pixel khi cửa sổ đạt 1600×900, tránh làm mất nét số áo.
+	var scale_px := maxf(0.01, get_screen_transform().get_scale().x)
+	var r := maxf(1.36 * sc, minf(13.0 / scale_px, 1.50 * sc))
 	var fs := int(maxf(11.0, r * 1.0))
 	# Vẽ toàn bộ aura trước thân người để không phủ số áo khi tranh chấp.
 	if m.has_bluelock and Cfg.BL_FX:
@@ -226,21 +222,8 @@ func _draw_players() -> void:
 		var Te: MTeam = m.teams[pe.team]
 		var epos := w2s((ex["prev"] as Vector2).lerp(ex["pos"] as Vector2, alpha))
 		var fade := clampf(1.0 - float(ex["fade"]) / 0.65, 0.0, 1.0)
-		var ebody := Te.c1
-		var erim := Te.c2
-		if pe.is_gk:
-			ebody = Color("#f2c94c") if pe.team == 0 else Color("#56ccf2")
-			erim = Color(0.1, 0.1, 0.1)
-		ebody.a = 0.80 * fade
-		erim.a = 0.85 * fade
-		var eface: Vector2 = ex["face"]
-		draw_circle(epos + Vector2(1.5, 2.0), r, Color(0, 0, 0, 0.24 * fade))
-		draw_line(epos, epos + eface * r * 1.4, Color(1, 1, 1, 0.45 * fade), maxf(1.4, r * 0.16))
-		draw_circle(epos, r, ebody)
-		draw_arc(epos, r, 0, TAU, 20, erim, maxf(1.5, r * 0.2))
-		var etc := Color.BLACK if ebody.get_luminance() > 0.55 else Color.WHITE
-		etc.a = 0.9 * fade
-		draw_string(font, epos + Vector2(-r, fs * 0.36), str(pe.num), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, fs, etc)
+		PixelArt.prop(self, PixelArt.SHADOW, epos + Vector2.DOWN * 2, r * 2.6, 0, Color(Color.WHITE, fade))
+		PixelArt.cap(self, pe, Te, epos, r, fade)
 		if show_names:
 			draw_string(font, epos + Vector2(-60, r + fs * 0.95), pe.short, HORIZONTAL_ALIGNMENT_CENTER, 120, int(fs * 0.82), Color(1, 1, 1, 0.78 * fade))
 		draw_string(font, epos + Vector2(-50, -r - 6), "▼ RA", HORIZONTAL_ALIGNMENT_CENTER, 100, int(fs * 0.82), Color(1.0, 0.46, 0.40, 0.95 * fade))
@@ -253,198 +236,21 @@ func _draw_players() -> void:
 			air = p.air_h * sin(PI * clampf(1.0 - p.air_t / p.air_max, 0.0, 1.0))
 			pos -= Vector2(0, air * sc * 0.55)
 		var flair_pose := FlairView.pose(m, p)
-		air += float(flair_pose["air"])
 		var gk_v: Dictionary = _gk_vis(p) if p.is_gk else {}
 		var gk_air := float(gk_v.get("gk_air", 0.0))
 		pos -= Vector2(0, float(flair_pose["air"]) * sc * 0.75 + gk_air * sc * 0.65)
 		pos += (flair_pose["lean"] as Vector2) * sc
-		var body := T.c1
-		var rim := T.c2
-		if p.is_gk:
-			body = Color("#f2c94c") if p.team == 0 else Color("#56ccf2")
-			rim = Color(0.1, 0.1, 0.1)
-		var spd := p.vel.length()
-		var dive_active := bool(gk_v.get("dive", false))
-		var dd: Vector2 = gk_v.get("dd", p.face)
-		var dive_el := float(gk_v.get("dive_el", 0.0))
-		var dive_land := float(gk_v.get("land", 0.0))
-		var jump_air := float(gk_v.get("jump_air", 0.0))
-		var rush_kind := String(gk_v.get("rush", ""))
-		# Vệt bứt tốc
-		if spd > p.vmax * 0.82 and m.phase == Match.PLAY and not dive_active:
-			var dv := p.vel / spd
-			var ln := r * 1.6 * (spd / p.vmax)
-			for off in [-0.45, 0.45]:
-				var o := dv.orthogonal() * r * float(off)
-				draw_line(pos - dv * r * 1.1 + o, pos - dv * (r * 1.1 + ln) + o, Color(1, 1, 1, 0.35), maxf(1.2, r * 0.14))
-		# Bóng đổ (TM bay người dùng bóng bầu dục tách khỏi thân theo gk_air để rõ độ cao bật nhảy)
-		if p.is_gk and dive_active:
-			var sh_off := Vector2(1.5, 2.2) + Vector2(0, gk_air * sc * 0.15)
-			draw_set_transform(gpos + sh_off, dd.angle(), Vector2(1.55, 0.62))
-			draw_circle(Vector2.ZERO, r, Color(0, 0, 0, clampf(0.30 - gk_air * 0.04, 0.14, 0.34)))
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		else:
-			draw_circle(gpos + Vector2(1.5, 2.0), r * (1.0 + (air + gk_air) * 0.08), Color(0, 0, 0, clampf(0.28 + air * 0.03 - gk_air * 0.03, 0.14, 0.36)))
-		# Hướng mặt
-		if not dive_active:
-			draw_line(pos, pos + p.face * r * 1.55, Color(1, 1, 1, 0.55), maxf(1.5, r * 0.18))
-		if p.ground_t > 0.0:
-			# Nằm sân (xoạc / va nhau / ăn vạ): thân dẹt theo hướng ngã; xoạc có vệt cỏ phía sau; ăn vạ có "?!"
-			var gd := p.ground_dir
-			if p.ground_kind == "slide":
-				draw_line(pos - gd * r * 0.6, pos - gd * r * 3.2, Color(0.82, 0.72, 0.5, 0.55), maxf(2.0, r * 0.55))
-			draw_set_transform(pos, gd.angle(), Vector2(1.65, 0.62))
-			draw_circle(Vector2.ZERO, r, body.darkened(0.15))
-			draw_arc(Vector2.ZERO, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-			if p.ground_kind == "appeal":
-				draw_string(font, pos + Vector2(-r, -r * 1.2), "?!", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(fs * 1.1), Color("#ffd166"))
-			elif p.ground_kind == "face":
-				# Face Block: sao bay quanh đầu
-				for k in 3:
-					var ang := _t * 6.0 + float(k) * TAU / 3.0
-					draw_string(font, pos + Vector2(cos(ang) * r * 1.3 - 5.0, sin(ang) * r * 0.6 - r * 0.9), "★", HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs * 0.75), Color("#ffd166"))
-			elif p.ground_kind == "skylab":
-				# Bệ phóng Skylab: nằm ngửa, 2 bàn chân chĩa về người bay
-				for sgn in [-1.0, 1.0]:
-					draw_circle(pos + gd * r * 1.45 + gd.orthogonal() * r * 0.4 * float(sgn), r * 0.32, rim)
-			elif p.ground_kind == "blown":
-				# Bị Tiger Shot hất văng: vệt cháy phía sau
-				draw_line(pos - gd * r * 0.9, pos - gd * r * 3.0, Color(1.0, 0.45, 0.15, 0.6), maxf(2.0, r * 0.5))
-			elif p.ground_kind == "ankle":
-				# Bị lừa mất trụ: hai vệt cày cỏ + dấu trượt
-				for sgn in [-0.35, 0.35]:
-					var off := gd.orthogonal() * r * float(sgn)
-					draw_line(pos - gd * r * 0.6 + off, pos - gd * r * 3.0 + off, Color(0.76, 0.65, 0.44, 0.65), maxf(1.6, r * 0.28))
-				draw_string(font, pos + Vector2(-r, -r * 1.15), "!", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(fs * 1.05), Color("#ffd166"))
-			elif p.ground_kind == "drafter":
-				# Cầu thủ nằm ngang sau hàng rào chắn gầm
-				draw_circle(pos + gd * r * 1.15, r * 0.35, Color(0.95, 0.95, 0.95, 0.85))
-		elif p.is_gk and dive_active:
-			# Thủ môn bay người & tiếp đất: cố định theo hướng bay dd, vệt bay phía sau, găng vươn dài
-			if dive_el < 0.48:
-				for k in 3:
-					var t_off := dd.orthogonal() * r * (float(k) - 1.0) * 0.48
-					var t_len := r * (2.6 - absf(float(k) - 1.0) * 0.55)
-					draw_line(pos - dd * r * 0.8 + t_off, pos - dd * t_len + t_off, Color(body.r, body.g, body.b, 0.38), maxf(1.6, r * 0.22))
-					draw_line(pos - dd * r * 0.7 + t_off, pos - dd * (t_len * 0.8) + t_off, Color(1, 1, 1, 0.42), maxf(1.2, r * 0.14))
-				var sc_air := Vector2(1.78, 0.68) * (1.0 + gk_air * 0.06)
-				draw_set_transform(pos, dd.angle(), sc_air)
-				draw_circle(Vector2.ZERO, r, body)
-				draw_arc(Vector2.ZERO, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-				for sgn in [-1.0, 1.0]:
-					var g_pt := pos + dd * r * 1.95 + dd.orthogonal() * r * 0.42 * float(sgn)
-					draw_circle(g_pt, r * 0.36, rim)
-					draw_circle(g_pt, r * 0.27, Color(0.98, 0.98, 0.98))
-			else:
-				draw_line(pos - dd * r * 0.7, pos - dd * r * 2.5, Color(0.76, 0.68, 0.48, 0.45 * dive_land), maxf(2.0, r * 0.45))
-				var sx := lerpf(1.12, 1.65, dive_land)
-				var sy := lerpf(0.92, 0.72, dive_land)
-				draw_set_transform(pos, dd.angle(), Vector2(sx, sy))
-				draw_circle(Vector2.ZERO, r, body.darkened(0.06 * dive_land))
-				draw_arc(Vector2.ZERO, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-				for sgn in [-1.0, 1.0]:
-					var g_ret := pos + dd * r * lerpf(0.75, 1.55, dive_land) + dd.orthogonal() * r * lerpf(0.65, 0.44, dive_land) * float(sgn)
-					draw_circle(g_ret, r * 0.32, Color(0.95, 0.95, 0.95, 0.95))
-		else:
-			if p.is_gk:
-				if rush_kind == "rush" or rush_kind == "claim":
-					var rcol := Color(1.0, 0.72, 0.22, 0.34) if rush_kind == "rush" else Color(0.32, 0.92, 1.0, 0.34)
-					var fa := p.face.angle()
-					var fan := PackedVector2Array([pos])
-					for si in 9:
-						var aa := lerpf(fa - 0.62, fa + 0.62, float(si) / 8.0)
-						fan.append(pos + Vector2.RIGHT.rotated(aa) * r * 2.5)
-					draw_colored_polygon(fan, Color(rcol.r, rcol.g, rcol.b, 0.16))
-					draw_arc(pos, r * 2.5, fa - 0.62, fa + 0.62, 14, rcol, 1.8)
-					if show_tactics and p.pos.distance_to(p.target) > 1.8:
-						_arrow(pos, w2s(p.target), Color(rcol.r, rcol.g, rcol.b, 0.78))
-				elif rush_kind == "shuffle" and spd > 0.1:
-					var sv := p.vel / spd
-					for sgn in [-0.45, 0.45]:
-						var so := sv.orthogonal() * r * float(sgn)
-						draw_line(pos - sv * r * 1.0 + so, pos - sv * r * 2.0 + so, Color(1, 1, 1, 0.28), maxf(1.2, r * 0.14))
-			if not p.flair.is_empty():
-				var turn := float(flair_pose["turn"])
-				draw_set_transform(pos, p.face.angle() + turn, Vector2(1.12, 0.88))
-				draw_circle(Vector2.ZERO, r, body)
-				draw_arc(Vector2.ZERO, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-			elif Cfg.PHYSICAL_DUEL and not p.is_gk and p.jostle_role == "barge" and p.jostle_with != null:
-				var bang := (p.jostle_with.pos - p.pos).angle()
-				draw_set_transform(pos, bang, Vector2(1.10, 0.90))
-				draw_circle(Vector2.ZERO, r, body)
-				draw_arc(Vector2.ZERO, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-			elif Cfg.PHYSICAL_DUEL and not p.is_gk and p.jostle_role == "shield" and p.arm_strength > 0.15:
-				draw_set_transform(pos, p.face.angle(), Vector2(0.92, 1.10))
-				draw_circle(Vector2.ZERO, r, body)
-				draw_arc(Vector2.ZERO, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-			else:
-				draw_circle(pos, r, body)
-				draw_arc(pos, r, 0, TAU, 20, rim, maxf(1.5, r * 0.2))
-			if Cfg.PHYSICAL_DUEL and not p.is_gk and (p.jostle_role == "fend" or p.jostle_role == "shield") and p.arm_strength > 0.15 and p.arm_dir.length_squared() > 0.01:
-				var adir := p.arm_dir.normalized()
-				var side := adir.orthogonal()
-				var sh_pos := pos + adir * r * 0.55 + side * r * 0.42
-				var ext := lerpf(1.08, 1.72, p.arm_strength)
-				var hand_pos := pos + adir * r * ext
-				draw_line(sh_pos, hand_pos, rim, maxf(3.2, r * 0.46))
-				draw_line(sh_pos, hand_pos, body.lightened(0.08), maxf(2.0, r * 0.30))
-				draw_circle(hand_pos, r * 0.28, rim)
-				draw_circle(hand_pos, r * 0.21, Color("#f0c6a0"))
-				if p.jostle_with != null:
-					draw_arc(hand_pos, r * 0.48, adir.angle() - 0.85, adir.angle() + 0.85, 8, Color(1.0, 0.92, 0.55, 0.45 + 0.4 * p.arm_strength), 1.6)
-			if Cfg.PHYSICAL_DUEL and not p.is_gk and p.jostle_role == "barge" and p.jostle_with != null and p.pos.distance_to(p.jostle_with.pos) < 1.85:
-				var opp_pos := w2s(p.jostle_with.prev.lerp(p.jostle_with.pos, alpha))
-				var mid_s := (pos + opp_pos) * 0.5
-				var bang2 := (opp_pos - pos).angle()
-				draw_arc(mid_s, r * 0.55, bang2 - 1.1, bang2 + 1.1, 8, Color(1.0, 0.62, 0.24, 0.72), maxf(1.5, r * 0.22))
-			if p.is_gk:
-				for sgn in [-1.0, 1.0]:
-					var gp := pos + p.face * r * 0.68 + p.face.orthogonal() * r * 0.72 * float(sgn)
-					var gr := r * 0.27
-					if rush_kind == "rush" or rush_kind == "claim":
-						gp = pos + p.face * r * 0.52 + p.face.orthogonal() * r * 1.08 * float(sgn)
-						gr = r * 0.31
-					elif jump_air > 0.08:
-						gp = pos + p.face * r * 0.55 - Vector2(0, r * 0.55) + p.face.orthogonal() * r * 0.52 * float(sgn)
-						gr = r * 0.31
-					draw_circle(gp, gr + 0.8, rim)
-					draw_circle(gp, gr, Color(0.96, 0.96, 0.96))
-		FlairView.feet(self, p, pos, r)
-		if air > 0.0:
-			# Skylab: vòng xoáy quanh người đang bay
-			for k in 3:
-				var a0 := _t * 9.0 + float(k) * 2.1
-				draw_arc(pos, r * (1.45 + float(k) * 0.35), a0, a0 + 2.3, 14, Color(0.3, 0.9, 1.0, 0.75), 2.5)
-		# Hiệu ứng thủ môn: đấm / đẩy = vòng toả + tia tác động; bắt dính = chớp sáng
-		if p.is_gk and m.time - p.gk_anim_t < 0.6:
-			var k := (m.time - p.gk_anim_t) / 0.6
-			if p.gk_anim == "punch" or p.gk_anim == "parry":
-				draw_arc(pos, r * (1.3 + k * 2.2), 0, TAU, 24, Color(1, 0.6, 0.3, 1.0 - k), 3.0)
-				draw_arc(pos, r * (1.0 + k * 1.5), 0, TAU, 20, Color(1, 0.88, 0.55, (1.0 - k) * 0.7), 1.8)
-				for ti in 6:
-					var ta := float(ti) * TAU / 6.0 + 0.3
-					draw_line(pos + Vector2.RIGHT.rotated(ta) * r * (1.1 + k * 1.1), pos + Vector2.RIGHT.rotated(ta) * r * (1.5 + k * 2.4), Color(1, 0.78, 0.35, (1.0 - k) * 0.85), 1.6)
-			elif p.gk_anim == "catch" or p.gk_anim == "claim":
-				draw_arc(pos, r * (1.2 + k * 1.2), 0, TAU, 24, Color(0.6, 1.0, 0.7, 1.0 - k), 2.5)
+		_draw_cap(p, T, pos, gpos, r, gk_v, flair_pose)
 		# Thể lực (vòng cung dưới)
 		var stc := Color("#6fcf97") if p.stamina > 60.0 else (Color("#f2c94c") if p.stamina > 35.0 else Color("#eb5757"))
 		draw_arc(pos, r + maxf(2.0, r * 0.28), PI * 0.15, PI * 0.15 + PI * 0.7 * (p.stamina / 100.0), 12, stc, maxf(1.5, r * 0.2))
-		var num := str(p.num)
-		var tc := Color.BLACK if body.get_luminance() > 0.55 else Color.WHITE
-		draw_string(font, pos + Vector2(-r, fs * 0.36), num, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, fs, tc)
 		if p == m.ball.owner:
 			draw_arc(pos, r + maxf(4.0, r * 0.55), 0, TAU, 24, Color(1, 1, 1, 0.9), 2.0)
 		if p == highlight:
 			draw_arc(pos, r + maxf(7.0, r * 0.85), 0, TAU, 28, Color("#ffd166"), 2.5)
 		if m.time < p.sub_enter_until:
 			var sa := clampf((p.sub_enter_until - m.time) / 1.0, 0.0, 1.0)
-			draw_arc(pos, r + maxf(3.0, r * 0.38), 0, TAU, 24, Color(0.32, 0.96, 0.56, 0.82 * sa), 2.2)
+			PixelArt.fx(self, PixelArt.TARGET, pos, r * 3.5, 1.0 - sa, Color(0.32, 0.96, 0.56, sa))
 		if p.stun > 0.0:
 			draw_string(font, pos + Vector2(r, -r), "✕", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#ff6b6b"))
 		if p.yellow > 0:
@@ -491,6 +297,71 @@ func _draw_players() -> void:
 				ac = Color(0.8, 0.9, 1.0, 0.6)
 			if ac.a > 0.0:
 				_arrow(pos, w2s(p.target), ac)
+
+func _draw_cap(p: MPlayer, team: MTeam, pos: Vector2, ground: Vector2, r: float, keeper: Dictionary, pose: Dictionary) -> void:
+	var dive := bool(keeper.get("dive", false))
+	var rush := String(keeper.get("rush", ""))
+	var reaching := rush == "rush" or rush == "claim"
+	var down := p.ground_t > 0.0
+	var direction := p.face
+	if down:
+		direction = p.ground_dir
+	elif dive:
+		direction = keeper["dd"]
+	var cycle := m.time / PixelArt.CYCLE
+	PixelArt.prop(self, PixelArt.SHADOW, ground + Vector2(1, 3), r * 2.65)
+	if down:
+		if p.ground_kind in ["slide", "ankle", "blown"]:
+			var trail := PixelArt.FIRE if p.ground_kind == "blown" else PixelArt.SLIDE
+			PixelArt.fx(self, trail, pos - direction * r * 1.9, r * 3.4, cycle, Color.WHITE, direction.angle())
+		if p.ground_kind == "face":
+			PixelArt.fx(self, PixelArt.STARS, pos + Vector2.UP * r, r * 3.0, cycle)
+		elif p.ground_kind in ["appeal", "ankle"]:
+			draw_string(font, pos + Vector2(-r, -r * 1.2), "?!", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(r), Color("#ffd166"))
+	elif dive:
+		var landing := float(keeper["dive_el"]) >= 0.48
+		PixelArt.fx(self, PixelArt.SLIDE if landing else PixelArt.SPRINT, pos - direction * r * 1.8, r * 3.5, cycle, Color.WHITE, direction.angle())
+	elif m.phase == Match.PLAY and (p.vel.length() > p.vmax * 0.82 or rush == "shuffle"):
+		PixelArt.fx(self, PixelArt.SPRINT, pos - p.vel.normalized() * r * 1.75, r * 2.4, cycle + p.num * 0.15, Color(Color.WHITE, 0.75), p.vel.angle())
+	if not down and not dive:
+		var facing := direction.rotated(float(pose["turn"]))
+		PixelArt.prop(self, PixelArt.FACING, pos + facing * r * 1.16, r * 0.78, facing.angle())
+	if reaching:
+		PixelArt.fx(self, PixelArt.TARGET, pos, r * 4.0, cycle, Color("#ffcc55") if rush == "rush" else Color("#62faff"))
+		if show_tactics and p.pos.distance_to(p.target) > 1.8:
+			_arrow(pos, w2s(p.target), Color(0.55, 0.95, 1, 0.8))
+	if p.air_t > 0.0 or float(pose["air"]) > 0.0:
+		PixelArt.fx(self, PixelArt.TURN, pos, r * 4.2, cycle)
+	if Cfg.PHYSICAL_DUEL and not p.is_gk and is_instance_valid(p.jostle_with):
+		if p.jostle_role == "barge" and p.pos.distance_to(p.jostle_with.pos) < 1.85:
+			var other := w2s(p.jostle_with.prev.lerp(p.jostle_with.pos, alpha))
+			PixelArt.fx(self, PixelArt.IMPACT, (pos + other) * 0.5, r * 3.4, cycle)
+		elif p.jostle_role in ["fend", "shield"] and p.arm_strength > 0.15:
+			PixelArt.prop(self, PixelArt.GLOVE, pos + p.arm_dir.normalized() * r * 1.14, r * 0.85, p.arm_dir.angle() + PI * 0.5)
+	if p.is_gk:
+		var elapsed := m.time - p.gk_anim_t
+		if elapsed >= 0.0 and elapsed < 0.6:
+			if p.gk_anim in ["punch", "parry"]:
+				PixelArt.fx(self, PixelArt.IMPACT, pos + direction * r, r * 6.0, elapsed / 0.6)
+			elif p.gk_anim in ["catch", "claim"]:
+				PixelArt.fx(self, PixelArt.PULSE, pos, r * 5.2, elapsed / 0.6, Color("#80ffba"))
+	FlairView.feet(self, p, pos, r)
+	if down or dive:
+		# Chỉ nghiêng nắp khi ngã, giữ chân dung và số áo đúng chiều.
+		var tilt := clampf(direction.angle(), -0.35, 0.35) if down else direction.y * 0.3
+		draw_set_transform(pos, tilt, Vector2(1.1, 0.8))
+		PixelArt.cap(self, p, team, Vector2.ZERO, r)
+		draw_set_transform(Vector2.ZERO, 0)
+	else:
+		PixelArt.cap(self, p, team, pos, r)
+	if (p.is_gk and not down) or (down and p.ground_kind == "skylab"):
+		var reach := lerpf(1.76, 1.0, float(keeper.get("land", 0))) if dive else (1.35 if down else 0.75)
+		var spread := 0.46 if dive or down else (1.14 if reaching else 0.75)
+		for sign_: float in [-1.0, 1.0]:
+			var offset := direction * reach + direction.orthogonal() * spread * sign_
+			if float(keeper.get("jump_air", 0)) > 0.08:
+				offset.y -= 0.55
+			PixelArt.prop(self, PixelArt.BOOT if down else PixelArt.GLOVE, pos + offset * r, r * 0.83, direction.angle() + PI * 0.5)
 
 ## Nhãn nội bộ trên đầu cầu thủ (rỗng = không hiện).
 func _raw_tag(p: MPlayer) -> String:
@@ -569,110 +440,39 @@ func _draw_ball() -> void:
 	var z := lerpf(b.prev_z, b.z, alpha)
 	var p := w2s(pos)
 	var r := maxf(3.5, 0.42 * sc) * (1.0 + z * (0.20 if b.flair_tag != "" else 0.12))
-	# Vệt bóng (thấy rõ đường cong của bóng xoáy) — lịch sử vị trí ghi trong engine
-	var hist := b.hist
-	var spc := b.special
-	if not Cfg.BL_FX and spc.begins_with("bl_"):
-		spc = ""
-	var custom_trail := m.has_bluelock and spc.begins_with("bl_") and EgoView.draw_bl_ball_trail(self, b, hist, r)
-	var n := 0 if custom_trail else hist.size()
-	var wk := 2.6 if spc == "tiger" else (2.4 if spc == "twin" else (1.8 if spc != "" else 1.0))
-	var apex_i := -1
-	var apex_z := 0.35
-	for ai in n:
-		var hz := (hist[ai] as Vector3).z
-		if hz > apex_z:
-			apex_z = hz
-			apex_i = ai
-	for i in range(1, n):
-		var a3: Vector3 = hist[i - 1]
-		var b3: Vector3 = hist[i]
-		var ga := w2s(Vector2(a3.x, a3.y))
-		var gb := w2s(Vector2(b3.x, b3.y))
-		var pa := ga - Vector2(0, FlairView.lift(self, a3.z))
-		var pb := gb - Vector2(0, FlairView.lift(self, b3.z))
-		var u_seg := float(i) / maxf(1.0, float(n))
-		if (b.flair_tag != "" or spc != "") and b3.z > 0.22:
-			var sa := 0.24 * u_seg
-			draw_line(ga, gb, Color(0.05, 0.12, 0.08, sa * 1.35), maxf(2.0, r * 0.55), true)
-			draw_line(ga, gb, Color(0.85, 0.96, 1.0, sa * 0.72), 1.0, true)
-			if i % 3 == 0:
-				draw_line(gb, pb, Color(1, 1, 1, sa * 0.88), 1.0, true)
-		var c := FlairView.color_of(b.flair_tag) if b.flair_tag != "" else _trail_col
-		c.a = 0.72 * pow(u_seg, 1.45)
-		if b.flair_tag != "":
-			var glow := c
-			glow.a *= 0.24
-			draw_line(pa, pb, glow, maxf(4.2, r * 2.1 * u_seg), true)
-		if spc != "":
-			var cg := c
-			cg.a *= 0.35
-			draw_line(pa, pb, cg, maxf(3.0, r * 1.7 * wk * u_seg))
-			c.a = minf(1.0, c.a * 1.7)
-		draw_line(pa, pb, c, maxf(1.5, r * 0.72 * wk * u_seg), true)
-		if b.flair_tag == "knuckle":
-			var seg_d := (pb - pa).normalized()
-			if seg_d.length_squared() > 0.01:
-				var kn_o1 := seg_d.orthogonal() * sin(float(i - 1) * 1.15 + _t * 10.0) * r * 0.52 * u_seg
-				var kn_o2 := seg_d.orthogonal() * sin(float(i) * 1.15 + _t * 10.0) * r * 0.52 * u_seg
-				draw_line(pa + kn_o1, pb + kn_o2, Color(0.95, 0.88, 1.0, c.a * 0.85), maxf(1.3, r * 0.32), true)
-				if i % 2 == 0:
-					var tick_n := seg_d.orthogonal() * (1.0 if (i / 2) % 2 == 0 else -1.0) * r * 0.92
-					draw_line(pb, pb + tick_n, Color(c.r, c.g, c.b, c.a * 0.75), 1.35, true)
-		elif b.flair_tag == "rising" and b3.z > a3.z + 0.015:
-			draw_line(pa, pb, Color(1.0, 0.94, 0.72, c.a * 0.92), maxf(1.5, r * 0.45 * u_seg), true)
-			if i % 4 == 0:
-				draw_line(pb, pb + Vector2(0, -r * 0.75), Color(1.0, 0.85, 0.45, c.a * 0.7), 1.2, true)
-		elif b.flair_tag == "dipping":
-			if b3.z < a3.z - 0.015:
-				draw_line(pa, pb, Color(0.85, 1.0, 0.92, c.a * 0.95), maxf(1.6, r * 0.48 * u_seg), true)
-			if i == apex_i:
-				draw_circle(pb, maxf(2.4, r * 0.42), Color(0.75, 1.0, 0.88, 0.85))
-		elif b.flair_tag == "chip":
-			if i % 2 == 0:
-				draw_circle(pb, maxf(1.6, r * 0.28 * u_seg), Color(1.0, 0.95, 0.78, c.a * 0.95))
-			if i == apex_i:
-				draw_circle(pb, maxf(2.5, r * 0.42), Color(1.0, 0.92, 0.65, 0.88))
-		elif (b.flair_tag == "finesse" or b.flair_tag == "trivela") and u_seg > 0.35:
-			draw_line(pa, pb, Color(1.0, 0.96, 0.82, c.a * 0.65), maxf(1.2, r * 0.35 * u_seg), true)
-		if spc == "tiger" and i % 2 == 0:
-			# Lửa: đốm cam lập loè dọc vệt
-			var fl := 0.5 + 0.5 * sin(_t * 40.0 + float(i) * 1.7)
-			draw_circle(pb + Vector2(sin(_t * 33.0 + i), cos(_t * 29.0 + i)) * r * 0.6, r * (0.35 + 0.5 * u_seg), Color(1.0, 0.35 + 0.4 * fl, 0.05, 0.55 * u_seg))
-		if spc == "twin":
-			var seg_t := (pb - pa).normalized()
-			if seg_t.length_squared() > 0.01:
-				var nrm := seg_t.orthogonal()
-				var ph_a := float(i - 1) * 0.72 + _t * 14.0
-				var ph_b := float(i) * 0.72 + _t * 14.0
-				var amp := r * 0.85 * (0.35 + 0.65 * u_seg)
-				draw_line(pa + nrm * sin(ph_a) * amp, pb + nrm * sin(ph_b) * amp, Color(1.0, 0.43, 0.78, minf(1.0, c.a * 1.45)), maxf(1.8, r * 0.65))
-				draw_line(pa - nrm * sin(ph_a) * amp, pb - nrm * sin(ph_b) * amp, Color(1.0, 0.86, 0.32, minf(1.0, c.a * 1.40)), maxf(1.8, r * 0.65))
-	draw_set_transform(p + Vector2(1.0, 2.0), 0, Vector2(1.25, 0.65))
-	draw_circle(Vector2.ZERO, maxf(3.0, 0.38 * sc) * (1.0 + z * 0.05), Color(0, 0, 0, 0.4))
-	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	var bp := p - Vector2(0, FlairView.lift(self, z))
-	FlairView.ball_effect(self, p, bp, r, z)
-	draw_circle(bp, r + 1.5, Color(0.02, 0.04, 0.06, 0.85))
-	# Thủ môn ôm bóng: 2 găng ôm quanh bóng
+	var spc := b.special if Cfg.BL_FX or not b.special.begins_with("bl_") else ""
+	var tint := FlairView.color_of(b.flair_tag) if b.flair_tag != "" else _trail_col
+	var phase := m.time / PixelArt.CYCLE
+	# Bám các điểm lịch sử thật, kể cả cú sút cong và bóng bổng.
+	var prev := Vector2.INF
+	var hist := b.hist
+	for i in hist.size():
+		var sample := hist[i]
+		var pt := w2s(Vector2(sample.x, sample.y)) - Vector2(0, FlairView.lift(self, sample.z))
+		if prev.is_finite() and pt.is_finite():
+			var u := float(i) / hist.size()
+			var thick := 4.0 if spc != "" else (2.8 if b.flair_tag != "" else 1.7)
+			PixelArt.between(self, PixelArt.LINK, prev, pt, r * thick * (0.5 + u), phase, Color(tint, 0.8 * u))
+		prev = pt
+	PixelArt.prop(self, PixelArt.BALL_SHADOW, p + Vector2(1, 2), maxf(8, sc))
+	if b.owner == null and b.vel.length_squared() > 0.1:
+		var kind := PixelArt.COMET
+		if spc in ["tiger", "fire", "dragon", "bl_dragon", "bl_bigbang"]:
+			kind = PixelArt.FIRE
+		elif spc == "twin":
+			kind = PixelArt.TWIN
+		elif spc in ["levin", "bl_kaiser", "bl_magnus"] or b.flair_tag == "knuckle":
+			kind = PixelArt.LIGHTNING
+		if spc != "" or b.flair_tag != "" or b.vel.length() > 12.0:
+			var length := r * (9.0 if spc != "" else 5.5)
+			PixelArt.fx(self, kind, bp - b.vel.normalized() * length * 0.39, length, phase, tint if kind == PixelArt.COMET else Color.WHITE, b.vel.angle())
+		if b.flair_tag in ["trivela", "finesse", "loft_curve", "banana_pass", "banana_loft"]:
+			PixelArt.fx(self, PixelArt.TURN, bp, r * 4.8, phase, tint)
 	if b.owner != null and b.owner.gk_hands:
-		var f := b.owner.face
-		for sgn in [-1.0, 1.0]:
-			draw_circle(bp + f.orthogonal() * r * 0.95 * float(sgn), r * 0.55, Color(0.92, 0.92, 0.92))
-	if spc != "" and b.owner == null:
-		var gc := _trail_col
-		gc.a = 0.35 + 0.15 * sin(_t * 20.0)
-		draw_circle(bp, r * 1.9, gc)
-	draw_circle(bp, r, Color.WHITE)
-	# Hoa văn xoay theo hướng lăn
-	for k in 3:
-		var ph := fmod(_ball_phase + float(k) / 3.0, 1.0)
-		var along := (ph * 2.0 - 1.0) * r * 0.8
-		var lat := (float(k) - 1.0) * r * 0.42
-		var sz := r * 0.34 * sin(ph * PI)
-		if sz > 0.4:
-			draw_circle(bp + _ball_dir * along + _ball_dir.orthogonal() * lat, sz, Color(0.12, 0.12, 0.12))
-	draw_arc(bp, r, 0, TAU, 14, Color(0.1, 0.1, 0.1), maxf(1.0, r * 0.22))
+		for side: float in [-1.0, 1.0]:
+			PixelArt.prop(self, PixelArt.GLOVE, bp + b.owner.face.orthogonal() * r * side, r * 1.65, b.owner.face.angle() + PI * 0.5)
+	PixelArt.prop(self, floori(_ball_phase * 4.0), bp, r * 3.05)
 
 # ─── Hiệu ứng ─────────────────────────────────────────────────────────────────
 
@@ -701,11 +501,10 @@ func _draw_fx() -> void:
 			var p1: MPlayer = f.get("p")
 			var p2: MPlayer = f.get("mate")
 			if p1 != null:
-				draw_line(w2s(p1.prev.lerp(p1.pos, alpha)), tp, Color(1.0, 0.43, 0.78, 0.92 * a), 4.0)
+				PixelArt.between(self, PixelArt.LINK, w2s(p1.prev.lerp(p1.pos, alpha)), tp, sc * 2.8, u_tw, Color(1.0, 0.43, 0.78, a))
 			if p2 != null:
-				draw_line(w2s(p2.prev.lerp(p2.pos, alpha)), tp, Color(1.0, 0.86, 0.32, 0.92 * a), 4.0)
-			draw_arc(tp, sc * (0.6 + u_tw * 2.8), 0, TAU, 28, Color(1.0, 0.43, 0.78, (1.0 - u_tw) * 0.95), 3.0)
-			draw_arc(tp, sc * (0.4 + u_tw * 2.1), 0, TAU, 24, Color(1.0, 0.86, 0.32, (1.0 - u_tw) * 0.95), 2.4)
+				PixelArt.between(self, PixelArt.LINK, w2s(p2.prev.lerp(p2.pos, alpha)), tp, sc * 2.8, u_tw, Color(1.0, 0.86, 0.32, a))
+			PixelArt.fx(self, PixelArt.IMPACT, tp, sc * 7, u_tw)
 			continue
 		if kind == "trap_var":
 			var has_lag := bool(f.get("has_lag", false))
@@ -748,10 +547,9 @@ func _draw_fx() -> void:
 			var sa := w2s(pa.prev.lerp(pa.pos, alpha))
 			var sb := w2s(pb.prev.lerp(pb.pos, alpha))
 			var lcol := Color(0.76, 0.44, 1.0, 0.78 * a)
-			_dashed(sa, sb, lcol, 2.4, 8.0)
-			var lr := maxf(7.0, 1.12 * sc) + 4.0
-			draw_arc(sa, lr, 0, TAU, 24, lcol, 2.2)
-			draw_arc(sb, lr, 0, TAU, 24, lcol, 2.2)
+			PixelArt.between(self, PixelArt.LINK, sa, sb, sc * 2, age / PixelArt.CYCLE, lcol)
+			PixelArt.fx(self, PixelArt.TARGET, sa, sc * 4, age / PixelArt.CYCLE, lcol)
+			PixelArt.fx(self, PixelArt.TARGET, sb, sc * 4, age / PixelArt.CYCLE, lcol)
 			var ltxt := "🔗 LINK-UP · " + String(f["text"])
 			var lsz := int(maxf(11.0, fsz * 0.85))
 			var lw := font.get_string_size(ltxt, HORIZONTAL_ALIGNMENT_LEFT, -1, lsz).x + 14.0
@@ -764,10 +562,7 @@ func _draw_fx() -> void:
 		if kind == "post_hit":
 			var hp := w2s(f["pos"])
 			var u := age / maxf(0.01, life)
-			draw_arc(hp, sc * (0.7 + u * 2.4), 0, TAU, 24, Color(1.0, 0.92, 0.6, (1.0 - u) * 0.9), 2.4)
-			for k in 6:
-				var ray := Vector2.RIGHT.rotated(float(k) * TAU / 6.0 + 0.25)
-				draw_line(hp + ray * sc * (0.4 + u * 0.7), hp + ray * sc * (0.9 + u * 2.1), Color(1.0, 0.85, 0.4, (1.0 - u) * 0.85), 1.8)
+			PixelArt.fx(self, PixelArt.IMPACT, hp, sc * 7, u)
 			continue
 		if kind == "special":
 			if not Cfg.BL_FX and String(f.get("sid", "")).begins_with("bl"):
@@ -816,7 +611,7 @@ func _draw_fx() -> void:
 		elif kind == "whistle":
 			# Còi trọng tài: vòng tròn nở ra quanh bóng + nốt nhạc
 			var wp := w2s(f["pos"])
-			draw_arc(wp, sc * (1.2 + age * 5.0), 0, TAU, 32, Color(1, 1, 1, 0.8 * a), 2.5)
+			PixelArt.fx(self, PixelArt.PULSE, wp, sc * 9.0, age / life, Color(Color.WHITE, a))
 			draw_string(font, wp + Vector2(-10, -sc * 2.6), "♪", HORIZONTAL_ALIGNMENT_CENTER, 20, int(fsz * 1.4), Color(1, 1, 1, a))
 		elif kind == "call":
 			# Lời hô "Mine!" / "Keeper's!" — bong bóng nhỏ trên đầu, chỉ ở lớp phân tích

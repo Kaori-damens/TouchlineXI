@@ -227,6 +227,7 @@ class MiniField extends Control:
 	var t := 0
 	var kind := 0
 	func setup(match_: Match, team: int, k: int) -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		m = match_
 		t = team
 		kind = k
@@ -276,11 +277,7 @@ class MiniField extends Control:
 			var q: Vector2 = (a[idx] as Vector2) / float(n)
 			var pos: Vector2 = W.call(q.x, q.y)
 			var r := 12.0
-			var body := T.c1 if not p.is_gk else Color("#f2c94c")
-			draw_circle(pos, r, body)
-			draw_arc(pos, r, 0, TAU, 20, T.c2, 2.0)
-			var tc := Color.BLACK if body.get_luminance() > 0.55 else Color.WHITE
-			draw_string(font, pos + Vector2(-r, 5), str(p.num), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 13, tc)
+			PixelArt.cap(self, p, T, pos, r)
 			draw_string(font, pos + Vector2(-50, r + 13), p.short, HORIZONTAL_ALIGNMENT_CENTER, 100, 12, Color(1, 1, 1, 0.85))
 			if p.group() == "DF" and p.slot >= 0 or (p.subbed_off and String(Tac.ROLE_GROUP.get(String(p.d["pos"]), "")) == "DF"):
 				line_sum += q.x

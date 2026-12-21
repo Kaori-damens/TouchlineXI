@@ -422,6 +422,7 @@ class Chip extends Control:
 	var selected := false
 	var pend_in: MPlayer = null
 	func setup(pl: MPlayer, tm: MTeam, is_live: bool, is_sel: bool, pending: MPlayer) -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		p = pl
 		T = tm
 		live = is_live
@@ -439,12 +440,9 @@ class Chip extends Control:
 		var r := 21.0
 		if selected:
 			draw_circle(c, r + 8, Color(1, 0.82, 0.4, 0.35))
-		draw_circle(c + Vector2(1, 2), r, Color(0, 0, 0, 0.35))
-		var body := T.c1 if not p.is_gk else Color("#f2c94c")
-		draw_circle(c, r, body)
-		draw_arc(c, r, 0, TAU, 28, UIK.fit_color(p.fitm), 3.0)
-		var tc := Color.BLACK if body.get_luminance() > 0.55 else Color.WHITE
-		draw_string(f, c + Vector2(-r, 7), str(p.num), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 19, tc)
+		PixelArt.prop(self, PixelArt.SHADOW, c + Vector2(1, 3), r * 2.65)
+		PixelArt.cap(self, p, T, c, r)
+		draw_arc(c, r + 1, 0, TAU, 28, UIK.fit_color(p.fitm), 2.0)
 		# Vai trò
 		draw_string(f, Vector2(0, 11), p.role, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.8))
 		draw_string(f, Vector2(size.x - 40, 11), str(p.ovr()), HORIZONTAL_ALIGNMENT_RIGHT, 40, 13, UIK.GOLD)

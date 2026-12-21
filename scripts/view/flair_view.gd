@@ -56,67 +56,33 @@ static func feet(v: PitchView, p: MPlayer, pos: Vector2, r: float) -> void:
 	var kind := String(p.flair["kind"])
 	var u := Flair.progress(v.m, p)
 	var dir: Vector2 = p.flair.get("dir", p.face)
-	var side := float(p.flair.get("side", 1.0))
 	var col := color_of(kind)
-	var a := sin(PI * u)
-	if kind == "beaten":
+	if kind in ["beaten", "gk_fooled"]:
+		PixelArt.fx(v, PixelArt.STARS, pos + Vector2.UP * r, r * 3.4, u)
 		if bool(p.flair.get("nutmeg", false)):
-			for s in [-1.0, 1.0]:
-				var foot: Vector2 = pos + dir.orthogonal() * r * 1.45 * s
-				v.draw_line(pos, foot, Color(1, 1, 1, 0.85), maxf(2.0, r * 0.4))
-				v.draw_circle(foot, r * 0.34, Color("#e8f1fa"))
-				v.draw_circle(foot, r * 0.34, Color("#182434"), false, 1.2)
-			var gap_a: Vector2 = pos - dir * r * 1.6
-			var gap_b: Vector2 = pos + dir * r * (1.8 + 1.8 * u)
-			v.draw_line(gap_a, gap_b, Color(1.0, 0.9, 0.45, 0.9 * (1.0 - u * 0.6)), maxf(2.0, r * 0.35), true)
-			if u > 0.32:
-				v.draw_string(v.font, pos + Vector2(-r, -r * 1.35), "?", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(maxf(12.0, r * 1.15)), Color(1.0, 0.85, 0.4, 1.0 - u * 0.5))
-		elif bool(p.flair.get("nolook", false)):
-			var look_end: Vector2 = pos + dir * r * 2.6
-			v.draw_line(pos + dir * r * 0.9, look_end, Color(1.0, 0.78, 0.35, 0.8 * (1.0 - u)), 2.0, true)
-			v.draw_string(v.font, pos + Vector2(-r, -r * 1.35), "!", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(maxf(12.0, r * 1.1)), Color(1.0, 0.78, 0.35, 1.0 - u * 0.4))
+			for s: float in [-1.0, 1.0]:
+				PixelArt.prop(v, PixelArt.BOOT, pos + dir.orthogonal() * r * 1.45 * s, r, dir.angle())
 		return
 	if kind == "no_look":
 		var fake_dir: Vector2 = p.flair.get("fake_dir", p.face)
-		var f_a: Vector2 = pos + fake_dir * r * 1.0
-		var f_b: Vector2 = pos + fake_dir * (r * 3.8)
-		for seg in 4:
-			var t0 := float(seg) / 4.0
-			var t1 := t0 + 0.16
-			v.draw_line(f_a.lerp(f_b, t0), f_a.lerp(f_b, t1), Color(1.0, 0.82, 0.3, 0.9 * (1.0 - u)), 2.2, true)
-		var real_a: Vector2 = pos + dir * r * 0.9
-		var real_b: Vector2 = pos + dir * (r * 3.4)
-		v.draw_line(real_a, real_b, Color(col.r, col.g, col.b, 0.9 * (1.0 - u * 0.7)), 2.5, true)
-		return
-	if kind == "gk_fooled":
-		var style := String(p.flair.get("style", ""))
-		if style == "chip":
-			for s in [-1.0, 1.0]:
-				v.draw_circle(pos + dir * r * 1.4 + dir.orthogonal() * r * 0.55 * s, r * 0.32, Color(0.95, 0.95, 0.95, 0.85 * (1.0 - u * 0.5)))
-			v.draw_arc(pos, r * 2.0, -PI * 0.8, -PI * 0.2, 16, Color(1.0, 0.85, 0.5, 0.65 * (1.0 - u)), 2.0, true)
-		elif style == "knuckle":
-			v.draw_arc(pos, r * (1.4 + u * 0.9), 0, TAU, 18, Color(0.86, 0.72, 1.0, 0.65 * (1.0 - u)), 1.8, true)
-			v.draw_string(v.font, pos + Vector2(-r, -r * 1.4), "!?", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(maxf(12.0, r * 1.05)), Color(0.9, 0.8, 1.0, 1.0 - u * 0.5))
+		PixelArt.fx(v, PixelArt.SPRINT, pos + fake_dir * r * 2.1, r * 3.0, u, Color("#ffd454", 1 - u), fake_dir.angle())
+		PixelArt.fx(v, PixelArt.COMET, pos + dir * r * 2.1, r * 3.0, u, col, dir.angle())
 		return
 	var facing := dir.rotated(float(pose(v.m, p)["turn"]))
 	var kick := sin(PI * u)
-	for s in [-1.0, 1.0]:
-		var offset: Vector2 = facing.orthogonal() * s * r * 0.65
+	var side := float(p.flair.get("side", 1.0))
+	for s: float in [-1.0, 1.0]:
+		var offset := facing.orthogonal() * s * r * 0.65
 		var forward := 0.7 + (kick * 1.1 if s == side else -kick * 0.35)
 		if kind == "heel":
 			forward = -0.8 - kick * 0.6 if s == side else 0.7
 		if kind == "bicycle":
-			offset += Vector2(0, -s * kick * r * 1.4)
-		var foot: Vector2 = pos + offset + facing * r * forward
-		v.draw_line(pos + offset * 0.4, foot, Color(0.93, 0.95, 1.0, 0.8), maxf(2.0, r * 0.35))
-		v.draw_circle(foot, r * 0.28, Color("#f3f5ff"))
-		v.draw_circle(foot, r * 0.28, col.darkened(0.3), false, 1.0)
+			offset.y -= s * kick * r * 1.4
+		PixelArt.prop(v, PixelArt.BOOT, pos + offset + facing * r * forward, r, facing.angle())
 	if kind == "marseilleTurn":
-		v.draw_arc(pos, r * 2.0, dir.angle(), dir.angle() + TAU * u * side, 40, Color(col.r, col.g, col.b, 0.8 * a), 2.5, true)
+		PixelArt.fx(v, PixelArt.TURN, pos, r * 4.8, u)
 	elif Flair.DRIBBLES.has(kind):
-		for i in range(1, 4):
-			var ghost := pos - dir * r * float(i) * 0.9 + dir.orthogonal() * sin(u * TAU - i * 0.5) * r * 0.4
-			v.draw_circle(ghost, r * (1.0 - i * 0.08), Color(col.r, col.g, col.b, 0.1 * a * (4 - i)), false, 1.5)
+		PixelArt.fx(v, PixelArt.SPRINT, pos - dir * r * 1.75, r * 3, u, col, dir.angle())
 
 static func lift(v: PitchView, z: float) -> float:
 	var tag := v.m.ball.flair_tag
@@ -134,34 +100,6 @@ static func lift(v: PitchView, z: float) -> float:
 	elif ["banana_loft", "loft_curve", "trivela_pass"].has(tag):
 		k = 0.75
 	return z * v.sc * k
-
-static func ball_effect(v: PitchView, ground: Vector2, ball: Vector2, r: float, z: float) -> void:
-	var tag := v.m.ball.flair_tag
-	var col := color_of(tag)
-	if tag == "":
-		return
-	if tag == "knuckle":
-		for i in 3:
-			var angle := v.m.ball.flight_age * (15.0 + i * 4.5) + float(i) * TAU / 3
-			v.draw_arc(ball, r * (1.6 + i * 0.28), angle, angle + 0.95, 10, Color(col.r, col.g, col.b, 0.52), 1.3, true)
-	elif tag == "rising" and v.m.ball.vz > 0.4:
-		v.draw_arc(ball + Vector2(0, r * 0.45), r * 1.75, PI * 0.15, PI * 0.85, 14, Color(col.r, col.g, col.b, 0.55), 1.6, true)
-	elif tag == "dipping" and v.m.ball.vz < -1.2:
-		v.draw_arc(ball - Vector2(0, r * 0.45), r * 1.75, -PI * 0.85, -PI * 0.15, 14, Color(col.r, col.g, col.b, 0.58), 1.6, true)
-	elif (tag == "finesse" or tag == "trivela") and absf(v.m.ball.spin) > 0.05:
-		var a0 := v.m.ball.vel.angle() + signf(v.m.ball.spin) * 0.5
-		v.draw_arc(ball, r * 1.65, a0, a0 + signf(v.m.ball.spin) * 2.1, 14, Color(col.r, col.g, col.b, 0.55), 1.5, true)
-	if z > 0.35:
-		# Bóng đổ và dấu chiếu mảnh giúp đọc độ cao.
-		v.draw_set_transform(ground + Vector2(1, 1.5), 0.0, Vector2(1.35, 0.65))
-		v.draw_circle(Vector2.ZERO, r * 1.2, Color(0, 0, 0, 0.28))
-		v.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		v.draw_circle(ground, r * 1.25, Color(col.r, col.g, col.b, 0.24), false, 1.1)
-		var n := int(clampf(ground.distance_to(ball) / 6.5, 0.0, 128.0))
-		for i in range(1, n):
-			v.draw_circle(ground.lerp(ball, float(i) / n), 0.9, Color(1, 1, 1, 0.26))
-	v.draw_circle(ball, r * 2.0, Color(col.r, col.g, col.b, 0.14))
-	v.draw_circle(ball, r * 1.35, Color(col.r, col.g, col.b, 0.78), false, 1.6)
 
 static func effects(v: PitchView) -> void:
 	var best_sig := {}
@@ -181,8 +119,8 @@ static func effects(v: PitchView) -> void:
 			if age < 0.65:
 				var u := age / 0.65
 				var wp := v.w2s(f["pos"])
-				v.draw_arc(wp, v.sc * (0.9 + u * 2.6), 0, TAU, 36, Color(col.r, col.g, col.b, (1.0 - u) * 0.85), 2.4, true)
-				v.draw_arc(pos, v.sc * (1.2 + u * 1.4), 0, TAU, 32, Color(1, 1, 1, (1.0 - u) * 0.55), 1.5, true)
+				PixelArt.fx(v, PixelArt.PULSE, wp, v.sc * 7, u, col)
+				PixelArt.fx(v, PixelArt.TURN, pos, v.sc * 5.4, u, Color(Color.WHITE, 1.0 - u))
 			if age < best_sig_age:
 				best_sig = f
 				best_sig_age = age
@@ -306,7 +244,7 @@ static func closeup(v: PitchView) -> void:
 	for h: Vector3 in v.m.ball.hist:
 		var point := field.get_center() + (Vector2(h.x, h.y) - focus) * scale_ - Vector2(0, h.z * scale_ * 0.85)
 		if safe.has_point(point) and previous != Vector2.INF and safe.has_point(previous):
-			v.draw_line(previous, point, Color(color.r, color.g, color.b, 0.5), 2.0, true)
+			PixelArt.between(v, PixelArt.LINK, previous, point, 14.0, v.m.time / PixelArt.CYCLE, Color(color, 0.5))
 		previous = point
 	for q: MPlayer in v.m.on:
 		var base := field.get_center() + (q.prev.lerp(q.pos, v.alpha) - focus) * scale_
@@ -317,39 +255,18 @@ static func closeup(v: PitchView) -> void:
 		if not field.grow(-17.0).has_point(pos):
 			continue
 		var r := 13.5
-		var body: Color = v.m.teams[q.team].c1
-		if q.is_gk:
-			body = Color("#f2c94c") if q.team == 0 else Color("#56ccf2")
-		v.draw_circle(base + Vector2(2, 4), r, Color(0, 0, 0, 0.25))
-		if q.ground_t > 0.0:
-			var gd := q.ground_dir
-			if q.ground_kind == "slide" or q.ground_kind == "ankle":
-				v.draw_line(pos - gd * r * 0.5, pos - gd * r * 2.5, Color(0.82, 0.72, 0.5, 0.55), r * 0.45)
-			v.draw_set_transform(pos, gd.angle(), Vector2(1.55, 0.62))
-			v.draw_circle(Vector2.ZERO, r, body.darkened(0.15))
-			v.draw_arc(Vector2.ZERO, r, 0, TAU, 24, Color(0.95, 0.98, 1.0, 0.75), 1.5, true)
-			v.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-		else:
-			v.draw_set_transform(pos, q.face.angle() + float(qpose["turn"]), Vector2(1.15, 0.85) if not q.flair.is_empty() else Vector2.ONE)
-			v.draw_circle(Vector2.ZERO, r, body)
-			v.draw_arc(Vector2.ZERO, r, 0, TAU, 24, Color(0.95, 0.98, 1.0, 0.85), 1.5, true)
-			v.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+		PixelArt.prop(v, PixelArt.SHADOW, base + Vector2(2, 4), r * 2.6)
+		if q.ground_t > 0.0 and q.ground_kind in ["slide", "ankle"]:
+			PixelArt.fx(v, PixelArt.SLIDE, pos - q.ground_dir * r, r * 2.5, v.m.time / PixelArt.CYCLE, Color.WHITE, q.ground_dir.angle())
 		feet(v, q, pos, r)
-		v.draw_string(v.font, pos + Vector2(-r, 5), str(q.num), HORIZONTAL_ALIGNMENT_CENTER, r * 2, 15, Color.BLACK if body.get_luminance() > 0.55 else Color.WHITE)
+		PixelArt.cap(v, q, v.m.teams[q.team], pos, r)
 	var ground := field.get_center() + (v.m.ball.prev_pos.lerp(v.m.ball.pos, v.alpha) - focus) * scale_
 	var z := lerpf(v.m.ball.prev_z, v.m.ball.z, v.alpha)
 	var top := ground - Vector2(0, z * scale_ * 0.85)
 	if safe.has_point(ground):
-		v.draw_set_transform(ground + Vector2(1, 2), 0, Vector2(1.3, 0.55))
-		v.draw_circle(Vector2.ZERO, 5.0, Color(0, 0, 0, 0.55))
-		v.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+		PixelArt.prop(v, PixelArt.BALL_SHADOW, ground, 12)
 	if safe.has_point(top):
-		if safe.has_point(ground) and z > 0.5:
-			v.draw_line(ground, top, Color(1, 1, 1, 0.2), 1.0)
-		v.draw_circle(top, 8.0, Color(color.r, color.g, color.b, 0.25))
-		v.draw_circle(top, 5.5, Color("#121927"))
-		v.draw_circle(top, 4.0, Color.WHITE)
-		v.draw_circle(top + Vector2(1, -1), 1.4, Color("#182434"))
+		PixelArt.prop(v, floori(v._ball_phase * 4), top, 14)
 
 ## Góc ngang chỉ vẽ quỹ đạo đã bay, giúp đọc bóng vút lên/cắm xuống trên sân top-down.
 static func flight_panel(v: PitchView) -> void:

@@ -188,24 +188,15 @@ static func draw_special(v: PitchView, f: Dictionary, age: float, a: float, fsz:
 	var pp := v.w2s(sp_p.prev.lerp(sp_p.pos, alpha))
 	if sp_p.air_t > 0.0 and sp_p.air_max > 0.0:
 		pp -= Vector2(0, sp_p.air_h * sin(PI * clampf(1.0 - sp_p.air_t / sp_p.air_max, 0.0, 1.0)) * sc * 0.55)
-	if age < 0.12:
-		v.draw_rect(Rect2(Vector2.ZERO, sz), Color(1, 1, 1, 0.28 * (1.0 - age / 0.12)))
 	var fade := clampf(1.0 - age / 1.6, 0.0, 1.0)
-	for k in 3:
-		var kk := fmod(age * 1.6 + float(k) / 3.0, 1.0)
-		v.draw_arc(pp, sc * (1.2 + kk * 4.5), 0, TAU, 36, Color(col.r, col.g, col.b, (1.0 - kk) * 0.85 * fade), 3.0)
-	for k in 14:
-		var ang := float(k) / 14.0 * TAU + age * 2.0
-		var l1 := sc * (1.7 + 0.4 * sin(v._t * 20.0 + float(k)))
-		var l2 := l1 + sc * (1.0 + age * 2.5)
-		v.draw_line(pp + Vector2.RIGHT.rotated(ang) * l1, pp + Vector2.RIGHT.rotated(ang) * l2, Color(col.r, col.g, col.b, 0.7 * fade), 2.0)
-	var mate = f.get("mate")
-	if mate != null and is_instance_valid(mate):
-		var mq: MPlayer = mate
-		var mp := v.w2s(mq.prev.lerp(mq.pos, alpha))
-		v.draw_line(pp, mp, Color(col.r, col.g, col.b, 0.3 * fade), 9.0)
-		v.draw_line(pp, mp, Color(1, 1, 1, 0.85 * fade), 2.5)
-		v.draw_arc(mp, sc * 1.6, 0, TAU, 28, Color(col.r, col.g, col.b, 0.8 * fade), 3.0)
+	if age < 0.55:
+		PixelArt.fx(v, PixelArt.IMPACT, pp, sc * 10, age / 0.55)
+	PixelArt.fx(v, PixelArt.FLOW, pp, sc * 6.5, age / PixelArt.CYCLE, Color(col, fade))
+	var mate: MPlayer = f.get("mate")
+	if is_instance_valid(mate):
+		var mp := v.w2s(mate.prev.lerp(mate.pos, alpha))
+		PixelArt.between(v, PixelArt.LINK, pp, mp, sc * 3, age / PixelArt.CYCLE, Color(col, fade))
+		PixelArt.fx(v, PixelArt.TARGET, mp, sc * 4.6, age / PixelArt.CYCLE, Color(col, fade))
 	# Băng chữ chéo NỬA MÀN HÌNH phía phần sân nhà của đội tung chiêu (như thẻ đổi chiến thuật): trượt vào từ mép ngoài,
 	# đầu trong vát chéo; nền chuyển màu (mép ngoài đậm → đầu trong màu chiêu), vạch màu đội ở mép ngoài
 	var T: MTeam = m.teams[int(f.get("team", sp_p.team))] as MTeam
@@ -232,14 +223,7 @@ static func draw_special(v: PitchView, f: Dictionary, age: float, a: float, fsz:
 	# Vạch màu đội ở mép ngoài
 	var sx := 0.0 + off if on_left else sz.x - 12.0 + off
 	v.draw_rect(Rect2(Vector2(sx, by), Vector2(12.0, bh)), Color(T.c1.r, T.c1.g, T.c1.b, a))
-	# Vệt tốc độ chạy trong băng (hướng từ mép ngoài vào trong)
-	var bx0 := minf(outer, inner)
-	var bw := absf(inner - outer)
-	for k in 8:
-		var yy := by + bh * (0.12 + 0.76 * fmod(float(k) * 0.37, 1.0))
-		var ph := fmod(v._t * 900.0 + float(k) * 211.0, bw + 200.0) - 100.0
-		var xx := bx0 + (ph if on_left else bw - ph)
-		v.draw_line(Vector2(xx, yy), Vector2(xx - sg * 110.0, yy), Color(1, 1, 1, 0.14 * a), 2.0)
+	PixelArt.fx(v, PixelArt.SPRINT, Vector2((outer + inner) * 0.5, by + bh * 0.5), bh * 2, age / PixelArt.CYCLE, Color(Color.WHITE, 0.3 * a), 0 if on_left else PI, absf(inner - outer))
 	# Tên chiêu (co cỡ cho vừa nửa màn hình) + tên cầu thủ bên dưới, canh giữa phần băng
 	var title := String(f["text"])
 	var avail := half - skew * 2.0 - 70.0
