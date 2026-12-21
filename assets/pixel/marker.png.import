@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd0rwx816k6so"
-path="res://.godot/imported/enamel.png-93983e4f2ef784f1c3053aba267f41a3.ctex"
+uid="uid://db4t2mvwdr8nd"
+path="res://.godot/imported/marker.png-4dbe094058058aa0ba84bbf365f35b73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pixel/enamel.png"
-dest_files=["res://.godot/imported/enamel.png-93983e4f2ef784f1c3053aba267f41a3.ctex"]
+source_file="res://assets/pixel/marker.png"
+dest_files=["res://.godot/imported/marker.png-4dbe094058058aa0ba84bbf365f35b73.ctex"]
 
 [params]
 

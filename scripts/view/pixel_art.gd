@@ -1,11 +1,7 @@
 class_name PixelArt
 extends RefCounted
 
-## Tách lớp của Aseprite để giữ hai màu áo của từng đội.
-const KIT := preload("res://assets/pixel/kit.png")
-const STRIPE := preload("res://assets/pixel/stripe.png")
-const ENAMEL := preload("res://assets/pixel/enamel.png")
-const FACES := preload("res://assets/pixel/faces.png")
+const MARKER := preload("res://assets/pixel/marker.png")
 const DIGITS := preload("res://assets/pixel/digits.png")
 const PROPS := preload("res://assets/pixel/props.png")
 const EFFECTS := preload("res://assets/pixel/effects.png")
@@ -20,30 +16,21 @@ const MOTIFS := {
 }
 const CYCLE := 0.45
 
-static func cap(v: CanvasItem, p: MPlayer, team: MTeam, at: Vector2, r: float, opacity := 1.0) -> void:
-	var primary := team.c1
-	if primary.s > 0.4:
-		primary.v = minf(1.0, primary.v * 1.48)
-	var secondary := team.c2
+static func player(v: CanvasItem, p: MPlayer, team: MTeam, at: Vector2, r: float, opacity := 1.0) -> void:
+	var color := team.c1
 	if p.is_gk:
-		primary = Color("#ffca28") if p.team == 0 else Color("#45dafa")
-		secondary = Color("#1c2647")
-	var unit := r / 13.0
+		color = Color("#ffca28") if p.team == 0 else Color("#45dafa")
 	var corner := (at - Vector2.ONE * r).round()
-	var dest := Rect2(corner, Vector2.ONE * 26.0 * unit)
-	var tint := Color(Color.WHITE, opacity)
-	v.draw_texture_rect(KIT, dest, false, Color(primary, opacity))
-	v.draw_texture_rect(STRIPE, dest, false, Color(secondary, opacity))
-	v.draw_texture_rect(ENAMEL, dest, false, tint)
-	var portrait := (p.id if p.id != "" else p.name).hash() % 12
-	v.draw_texture_rect_region(FACES, Rect2(corner + Vector2(6, 1) * unit, Vector2(14, 14) * unit),
-			Rect2(portrait * 14, 0, 14, 14), tint)
+	v.draw_texture_rect(MARKER, Rect2(corner, Vector2.ONE * r * 2.0), false, Color(color, opacity))
+	# Căn giữa cả cụm số, mỗi chữ số rộng 6 pixel, cách nhau 2 pixel.
+	var ink := Color("#101728") if color.srgb_to_linear().get_luminance() > 0.20 else Color.WHITE
 	var number := str(p.num)
-	var x := roundf(13.0 - number.length() * 2.5)
+	var unit := r / 12.0
+	var x := 13 - 4 * number.length()
 	for digit in number:
-		v.draw_texture_rect_region(DIGITS, Rect2(corner + Vector2(x, 15) * unit, Vector2(4, 6) * unit),
-				Rect2(int(digit) * 4, 0, 4, 6), tint)
-		x += 5.0
+		var rect := Rect2(corner + Vector2(x, 7) * unit, Vector2(6, 10) * unit)
+		v.draw_texture_rect_region(DIGITS, rect, Rect2(int(digit) * 6, 0, 6, 10), Color(ink, opacity))
+		x += 8
 
 static func prop(v: CanvasItem, id: int, pos: Vector2, size: float, angle := 0.0, col := Color.WHITE) -> void:
 	v.draw_set_transform(pos.round(), angle)

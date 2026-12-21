@@ -277,7 +277,7 @@ class MiniField extends Control:
 			var q: Vector2 = (a[idx] as Vector2) / float(n)
 			var pos: Vector2 = W.call(q.x, q.y)
 			var r := 12.0
-			PixelArt.cap(self, p, T, pos, r)
+			PixelArt.player(self, p, T, pos, r)
 			draw_string(font, pos + Vector2(-50, r + 13), p.short, HORIZONTAL_ALIGNMENT_CENTER, 100, 12, Color(1, 1, 1, 0.85))
 			if p.group() == "DF" and p.slot >= 0 or (p.subbed_off and String(Tac.ROLE_GROUP.get(String(p.d["pos"]), "")) == "DF"):
 				line_sum += q.x

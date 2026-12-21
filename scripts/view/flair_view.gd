@@ -259,7 +259,7 @@ static func closeup(v: PitchView) -> void:
 		if q.ground_t > 0.0 and q.ground_kind in ["slide", "ankle"]:
 			PixelArt.fx(v, PixelArt.SLIDE, pos - q.ground_dir * r, r * 2.5, v.m.time / PixelArt.CYCLE, Color.WHITE, q.ground_dir.angle())
 		feet(v, q, pos, r)
-		PixelArt.cap(v, q, v.m.teams[q.team], pos, r)
+		PixelArt.player(v, q, v.m.teams[q.team], pos, r)
 	var ground := field.get_center() + (v.m.ball.prev_pos.lerp(v.m.ball.pos, v.alpha) - focus) * scale_
 	var z := lerpf(v.m.ball.prev_z, v.m.ball.z, v.alpha)
 	var top := ground - Vector2(0, z * scale_ * 0.85)

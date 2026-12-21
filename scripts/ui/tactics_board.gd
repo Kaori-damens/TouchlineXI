@@ -441,7 +441,7 @@ class Chip extends Control:
 		if selected:
 			draw_circle(c, r + 8, Color(1, 0.82, 0.4, 0.35))
 		PixelArt.prop(self, PixelArt.SHADOW, c + Vector2(1, 3), r * 2.65)
-		PixelArt.cap(self, p, T, c, r)
+		PixelArt.player(self, p, T, c, r)
 		draw_arc(c, r + 1, 0, TAU, 28, UIK.fit_color(p.fitm), 2.0)
 		# Vai trò
 		draw_string(f, Vector2(0, 11), p.role, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.8))

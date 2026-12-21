@@ -207,9 +207,8 @@ func _team_col(T: MTeam) -> Color:
 	return T.c1
 
 func _draw_players() -> void:
-	# Hiển thị đủ 26 pixel khi cửa sổ đạt 1600×900, tránh làm mất nét số áo.
 	var scale_px := maxf(0.01, get_screen_transform().get_scale().x)
-	var r := maxf(1.36 * sc, minf(13.0 / scale_px, 1.50 * sc))
+	var r := maxf(1.18 * sc, minf(12.0 / scale_px, 1.36 * sc))
 	var fs := int(maxf(11.0, r * 1.0))
 	# Vẽ toàn bộ aura trước thân người để không phủ số áo khi tranh chấp.
 	if m.has_bluelock and Cfg.BL_FX:
@@ -223,7 +222,7 @@ func _draw_players() -> void:
 		var epos := w2s((ex["prev"] as Vector2).lerp(ex["pos"] as Vector2, alpha))
 		var fade := clampf(1.0 - float(ex["fade"]) / 0.65, 0.0, 1.0)
 		PixelArt.prop(self, PixelArt.SHADOW, epos + Vector2.DOWN * 2, r * 2.6, 0, Color(Color.WHITE, fade))
-		PixelArt.cap(self, pe, Te, epos, r, fade)
+		PixelArt.player(self, pe, Te, epos, r, fade)
 		if show_names:
 			draw_string(font, epos + Vector2(-60, r + fs * 0.95), pe.short, HORIZONTAL_ALIGNMENT_CENTER, 120, int(fs * 0.82), Color(1, 1, 1, 0.78 * fade))
 		draw_string(font, epos + Vector2(-50, -r - 6), "▼ RA", HORIZONTAL_ALIGNMENT_CENTER, 100, int(fs * 0.82), Color(1.0, 0.46, 0.40, 0.95 * fade))
@@ -240,7 +239,7 @@ func _draw_players() -> void:
 		var gk_air := float(gk_v.get("gk_air", 0.0))
 		pos -= Vector2(0, float(flair_pose["air"]) * sc * 0.75 + gk_air * sc * 0.65)
 		pos += (flair_pose["lean"] as Vector2) * sc
-		_draw_cap(p, T, pos, gpos, r, gk_v, flair_pose)
+		_draw_player(p, T, pos, gpos, r, gk_v, flair_pose)
 		# Thể lực (vòng cung dưới)
 		var stc := Color("#6fcf97") if p.stamina > 60.0 else (Color("#f2c94c") if p.stamina > 35.0 else Color("#eb5757"))
 		draw_arc(pos, r + maxf(2.0, r * 0.28), PI * 0.15, PI * 0.15 + PI * 0.7 * (p.stamina / 100.0), 12, stc, maxf(1.5, r * 0.2))
@@ -281,9 +280,9 @@ func _draw_players() -> void:
 		# Mũi tên chạy chỗ / chạy đón bóng
 		if show_tactics and (p.mode == MPlayer.RUN or p.late_t > 0.0):
 			var tgt := w2s(p.target)
-			_arrow(pos, tgt, Color(1, 0.95, 0.4, 0.75))
+			_arrow(pos, r, tgt, Color(1, 0.95, 0.4, 0.75))
 		elif p.mode == MPlayer.RECEIVE and m.ball.owner == null and m.ball_pass_open and m.ball.intended == p and p.pos.distance_to(p.recv_point) > 3.0:
-			_arrow(pos, w2s(p.recv_point), Color(0.55, 1.0, 0.75, 0.8))
+			_arrow(pos, r, w2s(p.recv_point), Color(0.55, 1.0, 0.75, 0.8))
 		# Mũi tên phòng ngự: áp sát (đỏ cam) · bọc lót (xanh lam) · theo người chạy (cam) · lùi về / dịch gấp (trắng xanh)
 		elif show_tactics and m.poss_team != p.team and m.phase == Match.PLAY and not p.is_gk and p.pos.distance_to(p.target) > 3.5:
 			var ac := Color(0.8, 0.9, 1.0, 0.0)
@@ -296,9 +295,9 @@ func _draw_players() -> void:
 			elif p.shape_urg >= 0.75:
 				ac = Color(0.8, 0.9, 1.0, 0.6)
 			if ac.a > 0.0:
-				_arrow(pos, w2s(p.target), ac)
+				_arrow(pos, r, w2s(p.target), ac)
 
-func _draw_cap(p: MPlayer, team: MTeam, pos: Vector2, ground: Vector2, r: float, keeper: Dictionary, pose: Dictionary) -> void:
+func _draw_player(p: MPlayer, team: MTeam, pos: Vector2, ground: Vector2, r: float, keeper: Dictionary, pose: Dictionary) -> void:
 	var dive := bool(keeper.get("dive", false))
 	var rush := String(keeper.get("rush", ""))
 	var reaching := rush == "rush" or rush == "claim"
@@ -323,13 +322,13 @@ func _draw_cap(p: MPlayer, team: MTeam, pos: Vector2, ground: Vector2, r: float,
 		PixelArt.fx(self, PixelArt.SLIDE if landing else PixelArt.SPRINT, pos - direction * r * 1.8, r * 3.5, cycle, Color.WHITE, direction.angle())
 	elif m.phase == Match.PLAY and (p.vel.length() > p.vmax * 0.82 or rush == "shuffle"):
 		PixelArt.fx(self, PixelArt.SPRINT, pos - p.vel.normalized() * r * 1.75, r * 2.4, cycle + p.num * 0.15, Color(Color.WHITE, 0.75), p.vel.angle())
-	if not down and not dive:
+	if show_tactics and not down and not dive:
 		var facing := direction.rotated(float(pose["turn"]))
 		PixelArt.prop(self, PixelArt.FACING, pos + facing * r * 1.16, r * 0.78, facing.angle())
 	if reaching:
 		PixelArt.fx(self, PixelArt.TARGET, pos, r * 4.0, cycle, Color("#ffcc55") if rush == "rush" else Color("#62faff"))
 		if show_tactics and p.pos.distance_to(p.target) > 1.8:
-			_arrow(pos, w2s(p.target), Color(0.55, 0.95, 1, 0.8))
+			_arrow(pos, r, w2s(p.target), Color(0.55, 0.95, 1, 0.8))
 	if p.air_t > 0.0 or float(pose["air"]) > 0.0:
 		PixelArt.fx(self, PixelArt.TURN, pos, r * 4.2, cycle)
 	if Cfg.PHYSICAL_DUEL and not p.is_gk and is_instance_valid(p.jostle_with):
@@ -346,15 +345,8 @@ func _draw_cap(p: MPlayer, team: MTeam, pos: Vector2, ground: Vector2, r: float,
 			elif p.gk_anim in ["catch", "claim"]:
 				PixelArt.fx(self, PixelArt.PULSE, pos, r * 5.2, elapsed / 0.6, Color("#80ffba"))
 	FlairView.feet(self, p, pos, r)
-	if down or dive:
-		# Chỉ nghiêng nắp khi ngã, giữ chân dung và số áo đúng chiều.
-		var tilt := clampf(direction.angle(), -0.35, 0.35) if down else direction.y * 0.3
-		draw_set_transform(pos, tilt, Vector2(1.1, 0.8))
-		PixelArt.cap(self, p, team, Vector2.ZERO, r)
-		draw_set_transform(Vector2.ZERO, 0)
-	else:
-		PixelArt.cap(self, p, team, pos, r)
-	if (p.is_gk and not down) or (down and p.ground_kind == "skylab"):
+	PixelArt.player(self, p, team, pos, r)
+	if (p.is_gk and not down and (dive or reaching or float(keeper["jump_air"]) > 0.08)) or (down and p.ground_kind == "skylab"):
 		var reach := lerpf(1.76, 1.0, float(keeper.get("land", 0))) if dive else (1.35 if down else 0.75)
 		var spread := 0.46 if dive or down else (1.14 if reaching else 0.75)
 		for sign_: float in [-1.0, 1.0]:
@@ -388,11 +380,11 @@ func _tag_visible(p: MPlayer) -> bool:
 	return p.mode == MPlayer.RUN or p.mode == MPlayer.PRESS or p.late_t > 0.0 or ["Chốt phản công", "Kèm người", "Làm tường", "Số 9 ảo", "Lùi nhận bóng", "Dâng biên", "Băng cột xa", "Neo", "Lùi phát động", "Trung vệ dâng", "Cắt vào", "Tiki-taka", "Chờ tạt", "Ra đón bóng", "Lao ra", "Xoay vị trí", "Cắn câu", "Bọc lót", "Theo người chạy", "Lùi về", "Kéo về nhận", "Chạy chéo vào khe", "Nhường biên", "Bó vào trong",
 		"Cột gần", "Cột xa", "Giữa vòng cấm", "Mép vòng cấm", "Sau cột xa", "Hỗ trợ trong", "Bó vào giữa", "Ép thủ môn", "Che vạch vôi", "Skylab", "Golden Combi", "Che đường chuyền", "Dâng lên", "Đỡ lưng", "Bọc lót giữa", "Góc chuyền", "Khép vào", "Tách rộng", "Mở biên", "Lùi nhận", "Mở góc chuyền", "Dâng bẫy", "Bước trễ!", "Twin Shot!", "Tì đè", "Tay cản", "Che bóng", "Tranh 50-50"].has(p.shape_tag)
 
-func _arrow(a: Vector2, b: Vector2, col: Color) -> void:
-	if a.distance_to(b) < 8.0:
+func _arrow(a: Vector2, radius: float, b: Vector2, col: Color) -> void:
+	if a.distance_to(b) < radius + 8.0:
 		return
-	draw_line(a, b, col, 2.0)
-	var d := (b - a).normalized()
+	var d := a.direction_to(b)
+	draw_line(a + d * radius, b, col, 2.0)
 	draw_line(b, b - d.rotated(0.45) * 9.0, col, 2.0)
 	draw_line(b, b - d.rotated(-0.45) * 9.0, col, 2.0)
 
